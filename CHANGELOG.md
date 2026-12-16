@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-15
+
 ### Added
 - Chécale (supermarket price comparison, in development) in the projects section (ES/EN), linking to https://checale.renes.dev.
 - GDG Community privacy policy page and updated TabLine privacy policy (v0.9.3).
