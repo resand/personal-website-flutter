@@ -341,6 +341,21 @@
       "featured": true
     },
     {
+      "name": "Chécale — Supermarket price comparison",
+      "description": "In development. App to compare real per-branch prices at supermarkets in Mexico using Profeco open data and community reports. Flags inflated discounts using each store's price history, scans barcodes and builds a smart shopping list to spend less. Coming soon to the App Store and Google Play.",
+      "technologies": [
+        "Flutter",
+        "Supabase",
+        "Firebase",
+        "BLoC",
+        "Dart"
+      ],
+      "url": "https://checale.renes.dev",
+      "store_links": null,
+      "image_url": "images/projects/checale.png",
+      "featured": true
+    },
+    {
       "name": "Cafetería Sirena Invoicing",
       "description": "Web application for invoicing Starbucks Mexico receipts using automatic OCR, real-time validation and generation of valid CFDI invoices for SAT. Includes guest mode with local storage and Firebase authentication.",
       "technologies": [
@@ -355,7 +370,7 @@
       "featured": true
     },
     {
-      "name": "TabLine — A quiet new tab",
+      "name": "TabLine — Chrome Extension",
       "description": "Chrome extension that replaces the new tab with a quiet launcher: clock, Google search, reorderable squircle shortcuts and customizable HD wallpapers. Dependency-free vanilla JS, Manifest V3, localized in Spanish and English.",
       "technologies": ["JavaScript", "Chrome Extension", "Manifest V3", "HTML", "CSS"],
       "url": null,
