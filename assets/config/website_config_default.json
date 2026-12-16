@@ -341,6 +341,21 @@
       "featured": true
     },
     {
+      "name": "Chécale — Comparador de precios del súper",
+      "description": "En desarrollo. App para comparar precios reales por sucursal en supermercados de México usando datos abiertos de Profeco y reportes de la comunidad. Detecta ofertas infladas con el historial de cada tienda, escanea códigos de barras y arma una lista inteligente para gastar menos. Próximamente en App Store y Google Play.",
+      "technologies": [
+        "Flutter",
+        "Supabase",
+        "Firebase",
+        "BLoC",
+        "Dart"
+      ],
+      "url": "https://checale.renes.dev",
+      "store_links": null,
+      "image_url": "images/projects/checale.png",
+      "featured": true
+    },
+    {
       "name": "Facturación Cafetería Sirena",
       "description": "Aplicación web para facturar tickets de Starbucks México usando OCR automático, validación en tiempo real y generación de facturas CFDI válidas para el SAT. Incluye modo invitado con almacenamiento local y autenticación con Firebase.",
       "technologies": [
