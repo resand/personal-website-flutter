@@ -370,7 +370,7 @@
       "featured": true
     },
     {
-      "name": "TabLine — Nueva pestaña silenciosa",
+      "name": "TabLine — Extensión para Chrome",
       "description": "Extensión de Chrome que reemplaza la nueva pestaña por un launcher silencioso: reloj, búsqueda en Google, atajos squircle reordenables y fondos HD personalizables. Vanilla JS sin dependencias, Manifest V3 y localizada en español e inglés.",
       "technologies": ["JavaScript", "Chrome Extension", "Manifest V3", "HTML", "CSS"],
       "url": null,
