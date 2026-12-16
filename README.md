@@ -43,7 +43,7 @@ A modern, fully configurable and multilingual personal website built with Flutte
 
 ### Main Stack  
 - **Flutter Web** (3.35.3+) - Cross-platform framework
-- **Dart SDK** (3.13+) - Programming language
+- **Dart SDK** (3.14+) - Programming language
 
 ### Core Dependencies
 - **http** (^1.1.0) - HTTP client for APIs and RSS
@@ -62,8 +62,8 @@ A modern, fully configurable and multilingual personal website built with Flutte
 
 ### Prerequisites
 
-- **Flutter SDK** (3.47 or higher)
-- **Dart SDK** (3.13 or higher) 
+- **Flutter SDK** (3.50 or higher)
+- **Dart SDK** (3.14 or higher) 
 - **Firebase CLI** (optional, for deployment)
 - **Chrome/Edge** (for web development)
 - **Node.js** (for Firebase CLI)

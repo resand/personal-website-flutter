@@ -14,7 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GDG Community privacy policy page and updated TabLine privacy policy (v0.9.3).
 
 ### Changed
-- Dependencies updated (`pubspec.lock`).
+- Dependencies updated (`pubspec.lock`); verified on Flutter 3.50.3 / Dart 3.14. SDK constraint and README prerequisites bumped.
+- TabLine project renamed to "Extensión para Chrome" / "Chrome Extension" (dropped the "quiet new tab" tagline from the title).
 
 ## [1.7.1] - 2026-10-12
 

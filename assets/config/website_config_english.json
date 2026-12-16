@@ -370,7 +370,7 @@
       "featured": true
     },
     {
-      "name": "TabLine — A quiet new tab",
+      "name": "TabLine — Chrome Extension",
       "description": "Chrome extension that replaces the new tab with a quiet launcher: clock, Google search, reorderable squircle shortcuts and customizable HD wallpapers. Dependency-free vanilla JS, Manifest V3, localized in Spanish and English.",
       "technologies": ["JavaScript", "Chrome Extension", "Manifest V3", "HTML", "CSS"],
       "url": null,
