@@ -357,7 +357,7 @@
     },
     {
       "name": "Simulacro — iOS Simulator Panel",
-      "description": "Tool for iOS developers (native and Flutter) to debug and test apps in the simulator without leaving the Mac. Shows your app's network requests, logs, screens and databases live; simulates hard scenarios (error responses, camera, location, push, permissions); records and replays test flows; and lets scripts or AI agents (MCP) drive the simulator. Open source (MIT), no accounts, no telemetry.",
+      "description": "Tool for iOS developers (native and Flutter) to debug and test apps in the simulator: shows network, logs, screens and databases live, simulates hard cases (errors, camera, location, push) and lets scripts or AI agents drive the simulator. Open source, no accounts, no telemetry.",
       "technologies": [
         "Swift",
         "macOS",
