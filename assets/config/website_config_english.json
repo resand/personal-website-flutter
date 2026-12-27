@@ -356,6 +356,21 @@
       "featured": true
     },
     {
+      "name": "Simulacro — iOS Simulator Panel",
+      "description": "Tool for iOS developers (native and Flutter) to debug and test apps in the simulator: shows network, logs, screens and databases live, simulates hard cases (errors, camera, location, push) and lets scripts or AI agents drive the simulator. Open source, no accounts, no telemetry.",
+      "technologies": [
+        "Swift",
+        "macOS",
+        "iOS Simulator",
+        "MCP",
+        "Open Source"
+      ],
+      "url": "https://github.com/resand/simulacro",
+      "store_links": null,
+      "image_url": "images/projects/simulacro.png",
+      "featured": true
+    },
+    {
       "name": "Cafetería Sirena Invoicing",
       "description": "Web application for invoicing Starbucks Mexico receipts using automatic OCR, real-time validation and generation of valid CFDI invoices for SAT. Includes guest mode with local storage and Firebase authentication.",
       "technologies": [
