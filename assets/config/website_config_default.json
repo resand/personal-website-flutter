@@ -357,7 +357,7 @@
     },
     {
       "name": "Simulacro — Panel para el simulador de iOS",
-      "description": "Panel para macOS junto al simulador de iOS: actúa sobre el simulador (capturas, permisos, push, ubicación y cámara simulada), monitorea red, logs, pantallas y bases de datos de tu app, graba y repite flujos, y se usa desde scripts o agentes (MCP). Funciona con apps nativas y Flutter. Código abierto (MIT), sin cuentas ni telemetría.",
+      "description": "Herramienta para desarrolladores iOS (nativo y Flutter) para depurar y probar apps en el simulador: muestra en vivo red, logs, pantallas y bases de datos, simula casos difíciles (errores, cámara, ubicación, push) y deja que scripts o agentes de IA operen el simulador. Código abierto, sin cuentas ni telemetría.",
       "technologies": [
         "Swift",
         "macOS",
