@@ -356,6 +356,21 @@
       "featured": true
     },
     {
+      "name": "Simulacro — iOS Simulator Panel",
+      "description": "macOS panel next to the iOS simulator: acts on the simulator (screenshots, permissions, push, location and a simulated camera), monitors your app's network, logs, screens and databases, records and replays flows, and works from scripts or agents (MCP). Supports native and Flutter apps. Open source (MIT), no accounts, no telemetry.",
+      "technologies": [
+        "Swift",
+        "macOS",
+        "iOS Simulator",
+        "MCP",
+        "Open Source"
+      ],
+      "url": "https://github.com/resand/simulacro",
+      "store_links": null,
+      "image_url": "images/projects/simulacro.png",
+      "featured": true
+    },
+    {
       "name": "Cafetería Sirena Invoicing",
       "description": "Web application for invoicing Starbucks Mexico receipts using automatic OCR, real-time validation and generation of valid CFDI invoices for SAT. Includes guest mode with local storage and Firebase authentication.",
       "technologies": [
