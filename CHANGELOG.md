@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The build minifies HTML and CSS again, and no longer needs Python.
+
 ## [2.0.0] - 2026-12-29
 
 ### Changed
