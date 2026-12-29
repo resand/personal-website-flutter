@@ -357,7 +357,7 @@
     },
     {
       "name": "Simulacro — iOS Simulator Panel",
-      "description": "Tool for iOS developers (native and Flutter) to debug and test apps in the simulator: shows network, logs, screens and databases live, simulates hard cases (errors, camera, location, push) and lets scripts or AI agents drive the simulator. Open source, no accounts, no telemetry.",
+      "description": "macOS panel that helps debug and test iOS apps (native and, mostly, Flutter) in the simulator: shows network, logs, screens, data and memory leaks, simulates hard cases (errors, camera, location, push) and repeats flows, also from scripts or AI agents. All local, no accounts, no telemetry. Free and open source.",
       "technologies": [
         "Swift",
         "macOS",
@@ -367,7 +367,7 @@
       ],
       "url": "https://github.com/resand/simulacro",
       "store_links": null,
-      "image_url": "images/projects/simulacro.png",
+      "image_url": "images/projects/simulacro_en.png",
       "featured": true
     },
     {

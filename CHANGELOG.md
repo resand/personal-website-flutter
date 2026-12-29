@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-28
+
+### Changed
+- Simulacro project: description now covers memory leaks and flows, and a new cover image shows the panel and the current monitor, with its own English version.
+
 ## [1.9.0] - 2026-12-26
 
 ### Added
