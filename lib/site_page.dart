@@ -21,6 +21,10 @@ const _navIcons = {
   'certifications': 'award', 'blog': 'newspaper', 'contact': 'envelope',
 };
 
+/// mailto: link with subject/body prefilled (percent-encoded; '+' would show literally in mail clients).
+String _mailto(J info, J ct) =>
+    'mailto:${info['email']}?subject=${Uri.encodeComponent(ct['email_subject'] as String)}&body=${Uri.encodeComponent(ct['email_body'] as String)}';
+
 Component _ico(String name, [String? cls]) => span(
   classes: 'ico ${cls ?? ''}'.trim(),
   attributes: {'style': '--i:url(/icons/ui/$name.svg)', 'aria-hidden': 'true'},
@@ -362,7 +366,7 @@ class SitePage extends StatelessComponent {
       div(classes: 'reveal', [
         h3([_t(at['my_story'] as String)]),
         p(classes: 'bio', [_t(info['bio'] as String)]),
-        row('envelope', at['email'] as String, a(href: 'mailto:${info['email']}', [_t(info['email'] as String)])),
+        row('envelope', at['email'] as String, a(href: _mailto(info, layout['contact_texts'] as J), [_t(info['email'] as String)])),
         row('location-dot', at['location'] as String, _t(info['location'] as String)),
         row('briefcase', at['title'] as String, _t(info['title'] as String)),
       ]),
@@ -385,7 +389,7 @@ class SitePage extends StatelessComponent {
         h3([_t(ct['coffee_question'] as String)]),
         p([_t(ct['project_description'] as String)]),
         p([
-          a(href: 'mailto:${info['email']}', classes: 'btn', [_ico('envelope'), _t(ct['send_message'] as String)]),
+          a(href: _mailto(info, ct), classes: 'btn', [_ico('envelope'), _t(ct['send_message'] as String)]),
         ]),
         p(classes: 'muted', [_t(ct['follow_social'] as String)]),
         _social(c),

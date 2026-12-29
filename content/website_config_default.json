@@ -594,7 +594,9 @@
       "project_description": "¿Quieres impulsar un producto digital, optimizar tu arquitectura o colaborar en un proyecto innovador? Conversemos.",
       "follow_social": "Sígueme en redes sociales",
       "open_opportunities": "Siempre estoy abierto a discutir nuevas oportunidades, proyectos interesantes o simplemente charlar sobre tecnología.",
-      "send_message": "Enviar mensaje"
+      "send_message": "Enviar mensaje",
+      "email_subject": "Contacto desde renes.dev",
+      "email_body": "Hola René,\n\nVi tu sitio web y me gustaría conversar sobre:\n\n"
     },
     "about_texts": {
       "my_story": "Mi Historia",

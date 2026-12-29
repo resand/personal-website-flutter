@@ -593,7 +593,9 @@
       "project_description": "Want to boost a digital product, optimize your architecture, or collaborate on an innovative project? Let's talk.",
       "follow_social": "Follow me on social media",
       "open_opportunities": "I'm always open to discussing new opportunities, interesting projects, or simply chatting about technology.",
-      "send_message": "Send message"
+      "send_message": "Send message",
+      "email_subject": "Contact from renes.dev",
+      "email_body": "Hi René,\n\nI came across your website and would like to talk about:\n\n"
     },
     "about_texts": {
       "my_story": "My Story",
