@@ -60,7 +60,6 @@ class SitePage extends StatelessComponent {
     final info = c['personal_info'] as J;
     final other = lang.code == 'es' ? english : spanish;
     final order = (layout['section_order'] as List).cast<String>();
-    bool show(String k) => layout['show_${k}_section'] != false;
     final labels = layout['navigation_labels'] as J;
     final ui = layout['ui_texts'] as J;
 
@@ -78,7 +77,7 @@ class SitePage extends StatelessComponent {
             img(src: '/${info['logo_dark_url']}', alt: '', classes: 'logo-for-dark', width: 95, height: 44),
           ]),
           nav(classes: 'links', [
-            for (final (i, k) in order.where((k) => show(k) && labels[k == 'hero' ? 'home' : k] != null).indexed)
+            for (final (i, k) in order.where((k) => labels[k == 'hero' ? 'home' : k] != null).indexed)
               a(
                 href: '#$k',
                 classes: i < _mainTabs ? null : 'more',
@@ -119,7 +118,7 @@ class SitePage extends StatelessComponent {
       ]),
       main_(id: 'main', [
         for (final k in order)
-          if (show(k)) ?_section(k, c),
+          ?_section(k, c),
       ]),
       _footer(c),
       button(
@@ -158,7 +157,7 @@ class SitePage extends StatelessComponent {
     final meta = c['meta'] as J;
     final info = c['personal_info'] as J;
     final url = urlFor(lang);
-    final image = ((seo['open_graph'] as J)['image']) as String;
+    final image = '$baseUrl/${site['social_image_url']}';
     final avatar = '$baseUrl/${info['avatar_url']}';
     final og = {
       'og:type': 'website',
@@ -168,13 +167,13 @@ class SitePage extends StatelessComponent {
       'og:image': image,
       'og:image:width': '1200',
       'og:image:height': '630',
-      'og:image:alt': (seo['open_graph'] as J)['image_alt'],
+      'og:image:alt': meta['image_alt'],
       'og:site_name': meta['site_name'],
       'og:locale': meta['locale'],
       'twitter:title': meta['title'],
       'twitter:description': meta['description'],
       'twitter:image': image,
-      'twitter:image:alt': (seo['twitter'] as J)['image_alt'],
+      'twitter:image:alt': meta['image_alt'],
       'twitter:creator': meta['twitter_handle'],
     };
     final theme = c['theme'] as J;

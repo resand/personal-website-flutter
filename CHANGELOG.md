@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - **Migrated the site from Flutter Web to Jaspr (Dart, static pre-rendering)** so search engines receive real HTML instead of a canvas.
 - One URL per language: `/` (Spanish) and `/en` (English), with canonical, `hreflang`, Open Graph/Twitter tags, JSON-LD `Person` data and a generated `sitemap.xml`.
-- Content, colors and labels still come from the JSON config (now in `content/`).
+- Content, colors and labels still come from JSON, now split into `content/site.json` (shared) and `content/es.json` / `content/en.json` (texts). Unused keys from the Flutter app were removed, and sections are hidden by leaving them out of `layout.section_order`.
 - Blog posts from Medium are fetched at build time.
 - Redesign keeping the look of the previous site: logo header with pill navigation, two-column hero with social icons, about card, project cards with store buttons, experience timeline, skills cards, back-to-top button.
 - Font Awesome icons, entrance and scroll-reveal animations (disabled with reduced motion) and responsive layout.
@@ -22,7 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Skip-to-content link, `aria-current` on the active section, `theme-color` per color scheme.
 - Social card (1200x630) for Open Graph/Twitter, bilingual `404.html` (noindex, kept out of the sitemap).
 - Performance: Poppins self-hosted (no Google Fonts request), project images converted to WebP (about 11 MB to 220 KB), local avatar. Lighthouse 100/100/100/100 on mobile and desktop.
-- `make check` verifies ES/EN content parity and referenced images.
+- `make check` verifies ES/EN content parity, matching links and referenced images.
+- README documents the whole configuration, common tasks and deployment.
 - Security headers on Hosting: Content-Security-Policy, `nosniff`, frame denial, Referrer-Policy, Permissions-Policy, COOP.
 - Structured data as `ProfilePage` + `Person` + `WebSite`; `llms.txt` generated from the content at build time.
 - CSS/JS URLs carry a per-build version so a release is never mixed with week-old cached files.

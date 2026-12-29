@@ -1,59 +1,14 @@
 {
   "personal_info": {
-    "name": "René Sandoval",
     "title": "Ingeniero de Software | GDG Lead Organizer",
     "subtitle": "13+ años diseñando y desarrollando soluciones web, backend y móviles",
     "bio": "Ingeniero de Software con más de 13 años de experiencia construyendo aplicaciones móviles, web y backend de alto impacto. Experto en iOS (Swift/SwiftUI, SwiftData, concurrencia estricta), Flutter, C#/.NET, PHP y Vue.js, con especialización en Fintech y Open Banking para mercados de México y Latinoamérica. He liderado equipos de desarrollo, definido arquitecturas VIPER y Clean Architecture desde cero, y optimizado productos que hoy escalan en producción para instituciones como CITI y plataformas de remesas internacionales. Como activista tecnológico desde 2012, he impulsado el ecosistema de desarrollo en Campeche a través de conferencias, talleres y mentoría universitaria. Lead Organizer de GDG San Francisco de Campeche, he organizado eventos como DevFest y compartido conocimiento en más de 100 conferencias, siendo speaker reconocido en SG Virtual y colaborador en Laboratorios de Innovación Ciudadana SEGIB. Combino visión técnica y liderazgo comunitario para entregar software de calidad con impacto real.",
     "short_bio": "Ingeniero de Software especializado en iOS, Flutter, .NET, PHP y Vue.js con 13+ años de experiencia. Experto en arquitecturas móviles y líder tecnológico en Fintech y Open Banking. Lead Organizer de GDG, speaker y activista tecnológico comprometido con el ecosistema de desarrollo.",
     "fun_fact": "Ex-Carpintero → Programador",
-    "years_of_experience": "13+",
-    "email": "resand91@gmail.com",
-    "location": "Campeche, México",
-    "avatar_url": "images/avatar.webp",
-    "logo_light_url": "images/logos/logo-light.png",
-    "logo_dark_url": "images/logos/logo_dark.png"
+    "location": "Campeche, México"
   },
-  "language_info": {
-    "code": "ES",
-    "name": "Español"
-  },
-  "social_links": [
-    {
-      "platform": "linkedin",
-      "url": "https://www.linkedin.com/in/resand91"
-    },
-    {
-      "platform": "github",
-      "url": "https://github.com/resand"
-    },
-    {
-      "platform": "medium",
-      "url": "https://medium.com/@resand"
-    },
-    {
-      "platform": "x",
-      "url": "https://x.com/resand91"
-    },
-    {
-      "platform": "instagram",
-      "url": "https://instagram.com/resand91"
-    }
-  ],
   "blog_config": {
-    "show_latest_posts": true,
-    "max_posts_to_show": 6,
-    "sources": [
-      {
-        "name": "Medium",
-        "username": "resand",
-        "rss_url": "https://medium.com/feed/@resand",
-        "enabled": true
-      }
-    ],
-    "section_title": "Últimas Publicaciones",
     "section_description": "Artículos y reflexiones sobre arquitectura, desarrollo móvil, web y mejores prácticas",
-    "error_title": "No se pudieron cargar los artículos",
-    "error_message": "Puedes visitar mi perfil de Medium directamente",
     "empty_message": "No hay artículos disponibles",
     "view_all_text": "Ver todos los artículos en Medium"
   },
@@ -64,7 +19,14 @@
       "duration": "Julio 2023 - Noviembre 2024",
       "location": "Texas, Estados Unidos (Remoto)",
       "description": "Desarrollo y refactorización de aplicaciones de remesas y pagos de servicios desde USA hacia LATAM.",
-      "technologies": ["iOS", "Swift", "UIKit", "VIPER", "JWE", "Flutter"],
+      "technologies": [
+        "iOS",
+        "Swift",
+        "UIKit",
+        "VIPER",
+        "JWE",
+        "Flutter"
+      ],
       "highlights": [
         "Migré aplicación completa de Storyboards a vistas programáticas con UIKit, mejorando mantenibilidad y rendimiento",
         "Implementé patrón VIPER y principios DRY para arquitectura escalable",
@@ -81,7 +43,13 @@
       "duration": "Octubre 2021 - Marzo 2023",
       "location": "Ciudad de México, México (Remoto)",
       "description": "Liderazgo técnico de equipos móviles y desarrollo de SDKs para Open Banking.",
-      "technologies": ["iOS", "Android", "Swift", "Open Banking", "UI/UX"],
+      "technologies": [
+        "iOS",
+        "Android",
+        "Swift",
+        "Open Banking",
+        "UI/UX"
+      ],
       "highlights": [
         "Dirigí equipos de desarrollo iOS y Android con metodologías ágiles",
         "Refactoricé código con enfoque en mejores prácticas y principios SOLID/DRY",
@@ -95,7 +63,12 @@
       "duration": "Septiembre 2020 - Septiembre 2021",
       "location": "Ciudad de México, México (Remoto)",
       "description": "Desarrollo de aplicaciones y SDKs para Open Banking y gestión financiera personal.",
-      "technologies": ["iOS", "Swift", "Open Banking", "SDK Development"],
+      "technologies": [
+        "iOS",
+        "Swift",
+        "Open Banking",
+        "SDK Development"
+      ],
       "highlights": [
         "Desarrollé aplicaciones y UI SDKs para Open Banking con enfoque en integración sencilla",
         "Implementé corrección de bugs, mantenimiento y nuevas funcionalidades para apps de gestión financiera personal"
@@ -107,7 +80,14 @@
       "duration": "Diciembre 2019 - Julio 2020",
       "location": "México",
       "description": "Desarrollo de aplicaciones iOS con Swift y implementación de arquitecturas escalables.",
-      "technologies": ["iOS", "Swift", "VIPER", "APNS", "Firebase", "CI/CD"],
+      "technologies": [
+        "iOS",
+        "Swift",
+        "VIPER",
+        "APNS",
+        "Firebase",
+        "CI/CD"
+      ],
       "highlights": [
         "Desarrollé aplicaciones iOS con Swift implementando patrón y arquitectura VIPER",
         "Probé aplicaciones en entorno QA y gestioné distribución Ad Hoc y App Store",
@@ -121,7 +101,13 @@
       "duration": "Octubre 2017 - Septiembre 2018",
       "location": "Ciudad de México, México (Remoto)",
       "description": "Desarrollo de aplicaciones de pago móvil para institución bancaria.",
-      "technologies": ["iOS", "Swift", "MVVM", "VIPER", "Custom Keyboard"],
+      "technologies": [
+        "iOS",
+        "Swift",
+        "MVVM",
+        "VIPER",
+        "Custom Keyboard"
+      ],
       "highlights": [
         "Desarrollé nuevas funcionalidades para aplicaciones de pago móvil",
         "Implementé extensiones de teclado personalizado para mejorar la interacción del usuario",
@@ -180,7 +166,11 @@
       "duration": "Agosto 2015 - Agosto 2016",
       "location": "México",
       "description": "Desarrollo de aplicaciones web y sistemas de comercio electrónico.",
-      "technologies": ["PHP", "Laravel", "PayPal"],
+      "technologies": [
+        "PHP",
+        "Laravel",
+        "PayPal"
+      ],
       "highlights": [
         "Desarrollé tienda en línea con pagos por PayPal usando PHP y Laravel",
         "Mantuve sistemas inmobiliarios existentes"
@@ -192,7 +182,10 @@
       "duration": "Noviembre 2013 - Enero 2015",
       "location": "Campeche, México",
       "description": "Desarrollo de pruebas unitarias y análisis especializado de sistemas gubernamentales.",
-      "technologies": ["Unit Testing", "QA"],
+      "technologies": [
+        "Unit Testing",
+        "QA"
+      ],
       "highlights": [
         "Desarrollé pruebas unitarias para sistemas gubernamentales",
         "Realicé análisis especializado de calidad de software"
@@ -202,63 +195,133 @@
   "skills": {
     "categories": [
       {
-        "id": "mobile",
         "title": "Móvil",
         "icon": "flutter_dash",
         "skills": [
-          { "name": "iOS", "level": "Avanzado" },
-          { "name": "Android", "level": "Básico" },
-          { "name": "Swift", "level": "Avanzado" },
-          { "name": "SwiftUI", "level": "Experto" },
-          { "name": "UIKit", "level": "Avanzado" },
-          { "name": "Flutter", "level": "Avanzado" }
+          {
+            "name": "iOS",
+            "level": "Avanzado"
+          },
+          {
+            "name": "Android",
+            "level": "Básico"
+          },
+          {
+            "name": "Swift",
+            "level": "Avanzado"
+          },
+          {
+            "name": "SwiftUI",
+            "level": "Experto"
+          },
+          {
+            "name": "UIKit",
+            "level": "Avanzado"
+          },
+          {
+            "name": "Flutter",
+            "level": "Avanzado"
+          }
         ]
       },
       {
-        "id": "frontend",
         "title": "Frontend",
         "icon": "web",
         "skills": [
-          { "name": "Vue.js 3", "level": "Avanzado" },
-          { "name": "HTML/CSS/JS", "level": "Experto" }
+          {
+            "name": "Vue.js 3",
+            "level": "Avanzado"
+          },
+          {
+            "name": "HTML/CSS/JS",
+            "level": "Experto"
+          }
         ]
       },
       {
-        "id": "architectures",
         "title": "Arquitecturas",
         "icon": "account_tree",
         "skills": [
-          { "name": "VIPER", "level": "Experto" },
-          { "name": "MVVM", "level": "Experto" },
-          { "name": "MVC", "level": "Experto" },
-          { "name": "Clean Architecture", "level": "Avanzado" },
-          { "name": "SOLID Principles", "level": "Avanzado" }
+          {
+            "name": "VIPER",
+            "level": "Experto"
+          },
+          {
+            "name": "MVVM",
+            "level": "Experto"
+          },
+          {
+            "name": "MVC",
+            "level": "Experto"
+          },
+          {
+            "name": "Clean Architecture",
+            "level": "Avanzado"
+          },
+          {
+            "name": "SOLID Principles",
+            "level": "Avanzado"
+          }
         ]
       },
       {
-        "id": "backend",
         "title": "Backend",
         "icon": "cloud_queue",
         "skills": [
-          { "name": "C#", "level": "Avanzado" },
-          { "name": ".NET", "level": "Avanzado" },
-          { "name": "API REST", "level": "Experto" },
-          { "name": "PHP", "level": "Avanzado" },
-          { "name": "Laravel", "level": "Intermedio" }
+          {
+            "name": "C#",
+            "level": "Avanzado"
+          },
+          {
+            "name": ".NET",
+            "level": "Avanzado"
+          },
+          {
+            "name": "API REST",
+            "level": "Experto"
+          },
+          {
+            "name": "PHP",
+            "level": "Avanzado"
+          },
+          {
+            "name": "Laravel",
+            "level": "Intermedio"
+          }
         ]
       },
       {
-        "id": "tools",
         "title": "Herramientas",
         "icon": "construction",
         "skills": [
-          { "name": "Xcode", "level": "Experto" },
-          { "name": "Git", "level": "Experto" },
-          { "name": "CocoaPods", "level": "Avanzado" },
-          { "name": "Firebase", "level": "Avanzado" },
-          { "name": "App Store", "level": "Experto" },
-          { "name": "CI/CD", "level": "Avanzado" },
-          { "name": "Jira", "level": "Avanzado" }
+          {
+            "name": "Xcode",
+            "level": "Experto"
+          },
+          {
+            "name": "Git",
+            "level": "Experto"
+          },
+          {
+            "name": "CocoaPods",
+            "level": "Avanzado"
+          },
+          {
+            "name": "Firebase",
+            "level": "Avanzado"
+          },
+          {
+            "name": "App Store",
+            "level": "Experto"
+          },
+          {
+            "name": "CI/CD",
+            "level": "Avanzado"
+          },
+          {
+            "name": "Jira",
+            "level": "Avanzado"
+          }
         ]
       }
     ]
@@ -386,7 +449,13 @@
     {
       "name": "TabLine — Extensión para Chrome",
       "description": "Extensión de Chrome que reemplaza la nueva pestaña por un launcher silencioso: reloj, búsqueda en Google, atajos squircle reordenables y fondos HD personalizables. Vanilla JS sin dependencias, Manifest V3 y localizada en español e inglés.",
-      "technologies": ["JavaScript", "Chrome Extension", "Manifest V3", "HTML", "CSS"],
+      "technologies": [
+        "JavaScript",
+        "Chrome Extension",
+        "Manifest V3",
+        "HTML",
+        "CSS"
+      ],
       "url": null,
       "store_links": {
         "chrome": "https://chromewebstore.google.com/detail/tabline/ffkddkeobldfapagjcmaijbhhbkblnpd"
@@ -423,99 +492,7 @@
       "duration": "2009 - 2014"
     }
   ],
-  "certifications": [
-    "CCNA: Introduction to Networks",
-    "CCNA: Switching, Routing, and Wireless Essentials",
-    "Scrum Foundation Professional Certification - SFPC",
-    "edX Honor Code Certificate for the Mobile Devices for Territory Management course"
-  ],
-  "theme": {
-    "default_mode": "auto",
-    "font_family": "Poppins",
-    "enable_animations": true,
-    "elevation": {
-      "level_1": {
-        "blur_radius": 2,
-        "offset_y": 1,
-        "opacity": 0.1
-      },
-      "level_2": {
-        "blur_radius": 4,
-        "offset_y": 2,
-        "opacity": 0.12
-      },
-      "level_3": {
-        "blur_radius": 8,
-        "offset_y": 4,
-        "opacity": 0.14
-      },
-      "level_4": {
-        "blur_radius": 16,
-        "offset_y": 8,
-        "opacity": 0.16
-      }
-    },
-    "light_colors": {
-      "primary": "#3A3A3C",
-      "secondary": "#636366",
-      "accent": "#047857",
-      "background": "#F5F5F7",
-      "surface": "#FFFFFF",
-      "on_primary": "#FFFFFF",
-      "on_secondary": "#FFFFFF",
-      "on_background": "#1D1D1F",
-      "on_surface": "#3A3A3C",
-      "error": "#EF4444",
-      "on_error": "#FFFFFF",
-      "on_accent": "#FFFFFF"
-    },
-    "dark_colors": {
-      "primary": "#D1D1D6",
-      "secondary": "#98989D",
-      "accent": "#10B981",
-      "background": "#1C1C1E",
-      "surface": "#2C2C2E",
-      "on_primary": "#1C1C1E",
-      "on_secondary": "#1C1C1E",
-      "on_background": "#F5F5F7",
-      "on_surface": "#F5F5F7",
-      "error": "#EF4444",
-      "on_error": "#FFFFFF",
-      "on_accent": "#04130D"
-    }
-  },
   "layout": {
-    "show_hero_section": true,
-    "show_about_section": true,
-    "show_experience_section": true,
-    "show_skills_section": true,
-    "show_projects_section": true,
-    "show_volunteering_section": true,
-    "show_education_section": true,
-    "show_certifications_section": true,
-    "show_blog_section": true,
-    "show_contact_section": true,
-    "enable_dark_mode": true,
-    "enable_animations": true,
-    "logo_height": 100,
-    "navigation": {
-      "hover_animation_duration": 200,
-      "hover_background_opacity": 0.1,
-      "active_background_opacity": 0.15,
-      "show_active_border": true
-    },
-    "section_order": [
-      "hero",
-      "about",
-      "projects",
-      "skills",
-      "experience",
-      "volunteering",
-      "education",
-      "certifications",
-      "blog",
-      "contact"
-    ],
     "navigation_labels": {
       "home": "Inicio",
       "about": "Acerca de",
@@ -538,7 +515,6 @@
       "certifications": "Certificaciones",
       "blog": "Últimas Publicaciones",
       "contact": "Contacto",
-      "other_projects": "Otros Proyectos",
       "years_experience": "Años de Experiencia",
       "description_text": "Especializado en arquitecturas móviles y web, liderazgo técnico y experiencia en múltiples ecosistemas modernos (iOS, Flutter, .NET, Vue.js, PHP)."
     },
@@ -556,20 +532,14 @@
       "not_found_message": "La página que buscas no existe o se movió.",
       "not_found_home": "Volver al inicio",
       "featured_badge": "Destacado",
-      "code_button": "Código",
       "view_button": "Ver",
       "min_read_text": "min de lectura",
       "theme_auto": "Auto",
       "theme_light": "Claro",
       "theme_dark": "Oscuro",
-      "config_error": "Error al cargar configuración",
-      "unknown_error": "Error desconocido",
-      "error_loading_config": "Error al cargar la configuración",
-      "retry_button": "Reintentar",
       "highlights_title": "Logros destacados:",
       "impact_label": "Impacto:",
       "view_organization": "Ver Organización",
-      "linkedin_button": "LinkedIn",
       "month_names": [
         "Enero",
         "Febrero",
@@ -609,28 +579,16 @@
     }
   },
   "meta": {
-    "site_url": "https://personal-website-resand.web.app",
     "title": "René Sandoval | Ingeniero de Software & GDG Lead Organizer",
     "description": "Ingeniero de Software con 13+ años de experiencia en iOS, Flutter, .NET, PHP y Vue.js. Especialista en Fintech, Open Banking y arquitecturas móviles. Lead Organizer de GDG Campeche.",
     "keywords": "René Sandoval, Software Engineer, iOS Developer, Flutter Developer, GDG Lead Organizer, Fintech, Open Banking, Campeche, México",
     "structured_description": "Ingeniero de Software con 13+ años de experiencia especializado en iOS, Flutter, .NET, PHP y Vue.js",
-    "site_name": "René Sandoval Website",
     "locale": "es_MX",
-    "lang_code": "es",
-    "twitter_handle": "@resand91",
-    "organization": "GDG San Francisco de Campeche",
-    "organization_url": "https://developers.google.com/community/gdg",
-    "city": "Campeche",
-    "country": "MX",
-    "education": "Instituto Tecnológico de Campeche"
+    "image_alt": "René Sandoval - Ingeniero de Software y GDG Lead Organizer"
   },
   "footer": {
     "copyright_text": "Todos los derechos reservados",
     "made_with_text": "Hecho con",
-    "with_text": "con",
-    "stack": [
-      { "name": "Dart", "url": "https://dart.dev" },
-      { "name": "Jaspr", "url": "https://jaspr.site" }
-    ]
+    "with_text": "con"
   }
 }
