@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-29
+
+### Changed
+- **Migrated the site from Flutter Web to Jaspr (Dart, static pre-rendering)** so search engines receive real HTML instead of a canvas.
+- One URL per language: `/` (Spanish) and `/en` (English), with canonical, `hreflang`, Open Graph/Twitter tags, JSON-LD `Person` data and a generated `sitemap.xml`.
+- Content, colors and labels still come from JSON, now split into `content/site.json` (shared) and `content/es.json` / `content/en.json` (texts). Unused keys from the Flutter app were removed, and sections are hidden by leaving them out of `layout.section_order`.
+- Blog posts from Medium are fetched at build time.
+- Redesign keeping the look of the previous site: logo header with pill navigation, two-column hero with social icons, about card, project cards with store buttons, experience timeline, skills cards, back-to-top button.
+- Font Awesome icons, entrance and scroll-reveal animations (disabled with reduced motion) and responsive layout.
+- Space-gray palette (dark `#1C1C1E`/`#2C2C2E`, cool light grays) with WCAG AA contrast, including a dedicated `on_accent` color for buttons.
+- Mobile/tablet navigation as a bottom tab bar (4 tabs + a "More" sheet); segmented ES/EN switch and light/dark/auto theme selector.
+- Prefilled subject and body in the contact `mailto:` links (per language).
+- Skip-to-content link, `aria-current` on the active section, `theme-color` per color scheme.
+- Social card (1200x630) for Open Graph/Twitter, bilingual `404.html` (noindex, kept out of the sitemap).
+- Performance: Poppins self-hosted (no Google Fonts request), project images converted to WebP (about 11 MB to 220 KB), local avatar. Lighthouse 100/100/100/100 on mobile and desktop.
+- `make check` verifies ES/EN content parity, matching links and referenced images.
+- README documents the whole configuration, common tasks and deployment.
+- Security headers on Hosting: Content-Security-Policy, `nosniff`, frame denial, Referrer-Policy, Permissions-Policy, COOP.
+- Structured data as `ProfilePage` + `Person` + `WebSite`; `llms.txt` generated from the content at build time.
+- CSS/JS URLs carry a per-build version so a release is never mixed with week-old cached files.
+- Unknown URLs return a real 404 (the Flutter app answered 200 for everything).
+- Contact card and footer no longer repeat the social links and the same call to action.
+- Card images use a fixed 16:9 ratio, so navigation lands exactly on the chosen section.
+- Privacy pages use the self-hosted font.
+- `.env.firebase` is no longer tracked (it only held the public project id, already in `.firebaserc`).
+- Hosting config: `trailingSlash: false`, clean URLs, cache headers. Makefile reduced to the Jaspr workflow.
+
+### Removed
+- Flutter app, HTML template processing scripts and the tracked `node_modules` folder.
+- Google Analytics: the site no longer loads third-party scripts or sets tracking cookies.
+
 ## [1.9.3] - 2026-12-28
 
 ### Changed
