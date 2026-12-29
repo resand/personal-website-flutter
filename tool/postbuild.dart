@@ -1,5 +1,5 @@
-/// Writes build/jaspr/llms.txt (https://llmstxt.org) from the English config, so AI assistants
-/// get a clean Markdown profile that never drifts from the site. Runs in `make build`.
+/// Last step of `make build`: moves the 404 page where Firebase expects it, keeps it out of the
+/// sitemap, minifies HTML/CSS and writes llms.txt.
 library;
 
 import 'dart:io';
@@ -7,7 +7,30 @@ import 'dart:io';
 import 'package:personal_website/blog.dart';
 import 'package:personal_website/site_data.dart';
 
+const _out = 'build/jaspr';
+
+void _edit(String path, String Function(String) change) {
+  final file = File('$_out/$path');
+  file.writeAsStringSync(change(file.readAsStringSync()));
+}
+
 Future<void> main() async {
+  // Firebase serves /404.html for unknown URLs.
+  File('$_out/404/index.html').renameSync('$_out/404.html');
+  Directory('$_out/404').deleteSync();
+  _edit('sitemap.xml', (s) => s.replaceAll(RegExp(r'\s*<url>\s*<loc>[^<]*/404</loc>.*?</url>', dotAll: true), ''));
+
+  // ponytail: whitespace and comments only; Brotli does the rest, so a real minifier saves < 0.5 KB more.
+  for (final page in ['index.html', 'en/index.html', '404.html']) {
+    _edit(page, (s) => s.replaceAll(RegExp(r'\n[ \t]+(?=<)'), '\n'));
+  }
+  _edit('styles.css', (s) => s.replaceAll(RegExp(r'/\*.*?\*/', dotAll: true), '').replaceAll(RegExp(r'\s*\n\s*'), ' '));
+
+  await _writeLlms();
+}
+
+/// https://llmstxt.org profile from the English config, so it never drifts from the site.
+Future<void> _writeLlms() async {
   await loadPosts();
   final c = configFor(english);
   final info = c['personal_info'] as Map<String, dynamic>;
@@ -53,5 +76,5 @@ Future<void> main() async {
   for (final s in list(c['social_links'])) {
     out.writeln('- [${s['platform']}](${s['url']})');
   }
-  File('build/jaspr/llms.txt').writeAsStringSync('$out');
+  File('$_out/llms.txt').writeAsStringSync('$out');
 }

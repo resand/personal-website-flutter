@@ -22,7 +22,7 @@ Live site: https://renes.dev
 
 ## 🚀 Quick Start
 
-Requirements: Dart SDK 3.10+, Python 3 (used by `make build`) and the Firebase CLI (only to deploy).
+Requirements: Dart SDK 3.10+ and the Firebase CLI (only to deploy).
 
 ```bash
 make setup     # installs the Jaspr CLI and dependencies
@@ -33,7 +33,7 @@ make dev       # dev server with hot reload at http://localhost:8080
 |---------|--------------|
 | `make dev` | Dev server. **Restart it after editing `content/*.json`**: they are read once at startup |
 | `make check` | Static analysis + content validation (see below) |
-| `make build` | Static site in `build/jaspr`: pages, `404.html`, `sitemap.xml`, `llms.txt` |
+| `make build` | Minified static site in `build/jaspr`: pages, `404.html`, `sitemap.xml`, `llms.txt` |
 | `make deploy-only` | Uploads the existing build to Firebase Hosting |
 | `make deploy` | clean + check + build + deploy |
 
@@ -117,7 +117,7 @@ lib/main.server.dart  Routes: /, /en and the 404 page
 lib/site_data.dart    Languages and config loading (shared + language merge)
 lib/site_page.dart    SEO head, sections and 404 page
 lib/blog.dart         Medium RSS reader (build time)
-tool/                 Content validation and llms.txt generator
+tool/                 Content validation and post-build step (404, sitemap, minify, llms.txt)
 web/                  Static files: styles, script, fonts, icons, images, privacy pages
 firebase.json         Hosting: security headers, caching, clean URLs
 ```
