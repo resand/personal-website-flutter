@@ -524,7 +524,8 @@
       "education": "Educación",
       "certifications": "Certificaciones",
       "blog": "Blog",
-      "contact": "Contacto"
+      "contact": "Contacto",
+      "more": "Más"
     },
     "section_titles": {
       "about": "Acerca de mí",
@@ -536,6 +537,7 @@
       "certifications": "Certificaciones",
       "blog": "Últimas Publicaciones",
       "contact": "Contacto",
+      "more": "Más",
       "other_projects": "Otros Proyectos",
       "years_experience": "Años de Experiencia",
       "description_text": "Especializado en arquitecturas móviles y web, liderazgo técnico y experiencia en múltiples ecosistemas modernos (iOS, Flutter, .NET, Vue.js, PHP)."

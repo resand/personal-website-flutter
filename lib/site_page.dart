@@ -12,6 +12,9 @@ Component _t(String s) => Component.text(s);
 List<J> _list(Object? o) => (o as List? ?? const []).cast<J>();
 
 /// Font Awesome icon rendered as a CSS mask (inherits the text color).
+/// Sections shown as tabs on mobile; the rest go under "More".
+const _mainTabs = 4;
+
 const _navIcons = {
   'hero': 'house', 'about': 'user', 'projects': 'folder-open', 'skills': 'gears',
   'experience': 'briefcase', 'volunteering': 'hand-holding-heart', 'education': 'graduation-cap',
@@ -54,6 +57,7 @@ class SitePage extends StatelessComponent {
     return Component.fragment([
       Document.html(attributes: {'lang': lang.code}),
       _head(c, other),
+      div(classes: 'scrim', const []),
       header(classes: 'nav', [
         div(classes: 'bar', [
           a(href: lang.path, classes: 'logo', [
@@ -61,9 +65,17 @@ class SitePage extends StatelessComponent {
             img(src: '/${info['logo_dark_url']}', alt: '', classes: 'logo-for-dark', height: 44),
           ]),
           nav(classes: 'links', [
-            for (final k in order)
-              if (show(k) && labels[k == 'hero' ? 'home' : k] != null)
-                a(href: '#$k', [_ico(_navIcons[k] ?? 'link'), span([_t(labels[k == 'hero' ? 'home' : k] as String)])]),
+            for (final (i, k) in order.where((k) => show(k) && labels[k == 'hero' ? 'home' : k] != null).indexed)
+              a(
+                href: '#$k',
+                classes: i < _mainTabs ? null : 'more',
+                [_ico(_navIcons[k] ?? 'link'), span([_t(labels[k == 'hero' ? 'home' : k] as String)])],
+              ),
+            button(
+              classes: 'more-btn',
+              attributes: {'type': 'button', 'aria-expanded': 'false', 'aria-label': '${labels['more']}'},
+              [_ico('ellipsis', 'i-open'), _ico('xmark', 'i-close'), span([_t(labels['more'] as String)])],
+            ),
           ]),
           div(classes: 'tools', [
             a(
@@ -169,7 +181,7 @@ class SitePage extends StatelessComponent {
         Component.element(
           tag: 'script',
           children: [
-            RawText("try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}"),
+            RawText("document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}"),
           ],
         ),
         Component.element(tag: 'script', attributes: {'src': '/site.js', 'defer': ''}),

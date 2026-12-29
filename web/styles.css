@@ -23,7 +23,7 @@ section[id]{scroll-margin-top:5rem}
 .links{display:flex;gap:.25rem;margin-left:auto;overflow-x:auto;scrollbar-width:none}
 .links::-webkit-scrollbar{display:none}
 .links a{white-space:nowrap;text-decoration:none;color:var(--on-surface);font-size:.9rem;padding:.3rem .75rem;border-radius:999px;border:1px solid transparent;transition:background .25s,border-color .25s}
-.links a .ico{display:none}
+.links a .ico,.more-btn,.scrim{display:none}
 .links a:hover{background:color-mix(in srgb,var(--secondary) 18%,transparent)}
 .links a.active{background:color-mix(in srgb,var(--secondary) 25%,transparent);border-color:color-mix(in srgb,var(--secondary) 55%,transparent)}
 .tools{display:flex;gap:.4rem;align-items:center}
@@ -31,15 +31,29 @@ section[id]{scroll-margin-top:5rem}
 .icon-btn:hover{transform:translateY(-2px);background:var(--accent);color:#fff}
 .theme-toggle .ico{display:none}
 .theme-toggle[data-mode=auto] .m-auto,.theme-toggle[data-mode=light] .m-light,.theme-toggle[data-mode=dark] .m-dark{display:inline-block}
-/* mobile: bottom tab bar */
+/* mobile: bottom tab bar (4 tabs + "More" sheet once JS runs) */
+.more-btn{background:none;border:1px solid transparent;color:var(--on-surface);font:inherit;cursor:pointer}
+.more-btn .i-close,.links.open .more-btn .i-open{display:none}
+.links.open .more-btn .i-close{display:inline-block}
 @media(max-width:860px){
 .tools{margin-left:auto}
 .nav{backdrop-filter:none;background:var(--surface)}
-.links{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;gap:0;padding:.3rem .4rem calc(.3rem + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid color-mix(in srgb,var(--secondary) 35%,transparent);box-shadow:0 -4px 18px #0002;scroll-snap-type:x proximity}
-.links a{flex:0 0 auto;min-width:4.4rem;display:flex;flex-direction:column;align-items:center;gap:.15rem;font-size:.68rem;padding:.35rem .5rem;border-radius:12px;scroll-snap-align:center}
-.links a .ico{display:inline-block;width:1.15rem;height:1.15rem}
+.links{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;gap:0;padding:.3rem .4rem calc(.3rem + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid color-mix(in srgb,var(--secondary) 35%,transparent);box-shadow:0 -4px 18px #0002}
+.links a,.more-btn{flex:1 0 auto;min-width:4.4rem;display:flex;flex-direction:column;align-items:center;gap:.15rem;font-size:.68rem;padding:.35rem .5rem;border-radius:12px}
+.links a .ico,.more-btn .ico{display:inline-block;width:1.15rem;height:1.15rem}
+.more-btn .i-close,.links.open .more-btn .i-open{display:none}
+.links.open .more-btn .i-close{display:inline-block}
+.more-btn.active,.links.open .more-btn{background:color-mix(in srgb,var(--secondary) 25%,transparent);border-color:color-mix(in srgb,var(--secondary) 55%,transparent)}
+.js .links{overflow:visible}
+.js .links a.more{display:none}
+.js .links.open{display:grid;grid-template-columns:repeat(4,1fr);gap:.25rem;border-radius:18px 18px 0 0;max-height:70vh;overflow-y:auto;padding-top:.8rem}
+.js .links.open a.more{display:flex}
+.js .links.open a,.js .links.open .more-btn{min-width:0;padding:.7rem .2rem}
+.scrim{display:block;position:fixed;inset:0;z-index:25;background:#0007;opacity:0;pointer-events:none;transition:opacity .25s}
+body.menu-open .scrim{opacity:1;pointer-events:auto}
 body{padding-bottom:4.6rem}
 .to-top{bottom:5.4rem}
+}
 }
 
 /* hero */
