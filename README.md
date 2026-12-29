@@ -57,3 +57,7 @@ Firebase Hosting serves `build/jaspr`. Run `make build` and then `make deploy-on
 ## 📄 License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE).
+
+## 🙏 Credits
+
+UI and brand icons in `web/icons/ui/` are from [Font Awesome Free](https://fontawesome.com) (icons: CC BY 4.0).

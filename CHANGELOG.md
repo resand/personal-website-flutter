@@ -14,7 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - One URL per language: `/` (Spanish) and `/en` (English), with canonical, `hreflang`, Open Graph/Twitter tags, JSON-LD `Person` data and a generated `sitemap.xml`.
 - Content, colors and labels still come from the JSON config (now in `content/`).
 - Blog posts from Medium are fetched at build time.
-- New theme toggle (auto/light/dark), active section highlight in the navigation and responsive layout.
+- Redesign keeping the look of the previous site: logo header with pill navigation, two-column hero with social icons, about card, project cards with store buttons, experience timeline, skills cards, back-to-top button.
+- Font Awesome icons, entrance and scroll-reveal animations (disabled with reduced motion), theme toggle (auto/light/dark) and responsive layout.
 - Hosting config: `trailingSlash: false`, clean URLs, cache headers. Makefile reduced to the Jaspr workflow.
 
 ### Removed

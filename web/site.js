@@ -1,4 +1,4 @@
-// Theme toggle (auto -> light -> dark) and active-section highlight in the nav.
+// Theme toggle (auto -> light -> dark), active-section pill, reveal-on-scroll, header shadow and back-to-top.
 (function () {
   var root = document.documentElement;
   var btn = document.querySelector('.theme-toggle');
@@ -6,7 +6,12 @@
     var labels = btn.dataset.labels.split('|');
     var modes = ['auto', 'light', 'dark'];
     var cur = function () { return root.dataset.theme || 'auto'; };
-    var paint = function () { btn.textContent = labels[modes.indexOf(cur())]; };
+    var paint = function () {
+      var m = cur();
+      btn.dataset.mode = m;
+      var l = labels[modes.indexOf(m)];
+      btn.title = btn.title.split(' · ')[0] + ' · ' + l;
+    };
     paint();
     btn.addEventListener('click', function () {
       var next = modes[(modes.indexOf(cur()) + 1) % 3];
@@ -17,15 +22,39 @@
       paint();
     });
   }
+
   var links = {};
-  document.querySelectorAll('.nav a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
-  var io = new IntersectionObserver(function (entries) {
+  document.querySelectorAll('.links a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var spy = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting && links[e.target.id]) {
         Object.values(links).forEach(function (a) { a.classList.remove('active'); });
         links[e.target.id].classList.add('active');
+        links[e.target.id].scrollIntoView({ block: 'nearest', inline: 'center' });
       }
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
-  document.querySelectorAll('main section[id]').forEach(function (s) { io.observe(s); });
+  document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
+
+  var reveal = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function (el) {
+    var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el.style.setProperty('--n', Math.min(i, 5));
+    reveal.observe(el);
+  });
+
+  var nav = document.querySelector('.nav');
+  var top = document.querySelector('.to-top');
+  var onScroll = function () {
+    var y = window.scrollY;
+    if (nav) nav.classList.toggle('scrolled', y > 8);
+    if (top) top.classList.toggle('show', y > 600);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  if (top) top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 })();
