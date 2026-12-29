@@ -357,7 +357,7 @@
     },
     {
       "name": "Simulacro — Panel para el simulador de iOS",
-      "description": "Herramienta para desarrolladores iOS (nativo y Flutter) para depurar y probar apps en el simulador: muestra en vivo red, logs, pantallas y bases de datos, simula casos difíciles (errores, cámara, ubicación, push) y deja que scripts o agentes de IA operen el simulador. Código abierto, sin cuentas ni telemetría.",
+      "description": "Panel para macOS que ayuda a depurar y probar apps de iOS (nativas y, en casi todo, Flutter) en el simulador: muestra red, logs, pantallas, datos y fugas de memoria, simula casos difíciles (errores, cámara, ubicación, push) y repite flujos, también desde scripts o agentes de IA. Todo local, sin cuentas ni telemetría. Gratis y de código abierto.",
       "technologies": [
         "Swift",
         "macOS",
