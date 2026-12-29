@@ -23,10 +23,7 @@ dev:
 
 build:
 	$(JASPR) build --sitemap-domain $(DOMAIN)
-	@# Firebase serves /404.html for unknown URLs; keep it out of the sitemap
-	mv build/jaspr/404/index.html build/jaspr/404.html && rmdir build/jaspr/404
-	python3 -c "import re;p='build/jaspr/sitemap.xml';s=open(p).read();open(p,'w').write(re.sub(r'\\s*<url>(?:(?!</url>).)*?/404</loc>.*?</url>','',s,flags=re.S))"
-	dart run tool/llms.dart
+	dart run tool/postbuild.dart
 
 analyze:
 	dart analyze lib
