@@ -9,7 +9,7 @@
     "years_of_experience": "13+",
     "email": "resand91@gmail.com",
     "location": "Campeche, Mexico",
-    "avatar_url": "https://avatars.githubusercontent.com/u/5307015?v=4",
+    "avatar_url": "images/avatar.webp",
     "logo_light_url": "images/logos/logo-light.png",
     "logo_dark_url": "images/logos/logo_dark.png"
   },
@@ -337,7 +337,7 @@
         "android": "https://play.google.com/store/apps/details?id=dev.renes.gdgcommunity",
         "ios": "https://apps.apple.com/app/id6753957294"
       },
-      "image_url": "images/projects/gdg_community_en.png",
+      "image_url": "images/projects/gdg_community_en.webp",
       "featured": true
     },
     {
@@ -352,7 +352,7 @@
       ],
       "url": "https://checale.renes.dev",
       "store_links": null,
-      "image_url": "images/projects/checale.png",
+      "image_url": "images/projects/checale.webp",
       "featured": true
     },
     {
@@ -366,7 +366,7 @@
       ],
       "url": "https://github.com/resand/simulacro",
       "store_links": null,
-      "image_url": "images/projects/simulacro_en.png",
+      "image_url": "images/projects/simulacro_en.webp",
       "featured": true
     },
     {
@@ -391,7 +391,7 @@
       "store_links": {
         "chrome": "https://chromewebstore.google.com/detail/tabline/ffkddkeobldfapagjcmaijbhhbkblnpd"
       },
-      "image_url": "images/projects/tabline.png",
+      "image_url": "images/projects/tabline.webp",
       "featured": true
     },
     {
@@ -405,7 +405,7 @@
       ],
       "url": "https://devfestcampeche.com",
       "store_links": null,
-      "image_url": "images/projects/devfest.png",
+      "image_url": "images/projects/devfest.webp",
       "featured": true
     }
   ],
@@ -456,30 +456,32 @@
       }
     },
     "light_colors": {
-      "primary": "#374151",
-      "secondary": "#6B7280",
-      "accent": "#10B981",
-      "background": "#F9FAFB",
+      "primary": "#3A3A3C",
+      "secondary": "#636366",
+      "accent": "#047857",
+      "background": "#F5F5F7",
       "surface": "#FFFFFF",
       "on_primary": "#FFFFFF",
       "on_secondary": "#FFFFFF",
-      "on_background": "#111827",
-      "on_surface": "#374151",
+      "on_background": "#1D1D1F",
+      "on_surface": "#3A3A3C",
       "error": "#EF4444",
-      "on_error": "#FFFFFF"
+      "on_error": "#FFFFFF",
+      "on_accent": "#FFFFFF"
     },
     "dark_colors": {
-      "primary": "#D1D5DB",
-      "secondary": "#9CA3AF",
+      "primary": "#D1D1D6",
+      "secondary": "#98989D",
       "accent": "#10B981",
-      "background": "#000000",
-      "surface": "#111111",
-      "on_primary": "#111827",
-      "on_secondary": "#111827",
-      "on_background": "#F3F4F6",
-      "on_surface": "#F9FAFB",
+      "background": "#1C1C1E",
+      "surface": "#2C2C2E",
+      "on_primary": "#1C1C1E",
+      "on_secondary": "#1C1C1E",
+      "on_background": "#F5F5F7",
+      "on_surface": "#F5F5F7",
       "error": "#EF4444",
-      "on_error": "#FFFFFF"
+      "on_error": "#FFFFFF",
+      "on_accent": "#04130D"
     }
   },
   "layout": {
@@ -524,8 +526,7 @@
       "education": "Education",
       "certifications": "Certifications",
       "blog": "Blog",
-      "contact": "Contact",
-      "more": "More"
+      "contact": "Contact"
     },
     "section_titles": {
       "about": "About Me",
@@ -550,6 +551,10 @@
       "language_tooltip": "Change language",
       "theme_tooltip": "Change theme",
       "more_menu": "More",
+      "skip_to_content": "Skip to content",
+      "not_found_title": "Page not found",
+      "not_found_message": "The page you're looking for doesn't exist or has moved.",
+      "not_found_home": "Back to home",
       "featured_badge": "Featured",
       "code_button": "Code",
       "view_button": "View",

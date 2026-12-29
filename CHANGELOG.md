@@ -15,7 +15,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Content, colors and labels still come from the JSON config (now in `content/`).
 - Blog posts from Medium are fetched at build time.
 - Redesign keeping the look of the previous site: logo header with pill navigation, two-column hero with social icons, about card, project cards with store buttons, experience timeline, skills cards, back-to-top button.
-- Font Awesome icons, entrance and scroll-reveal animations (disabled with reduced motion), theme toggle (auto/light/dark) and responsive layout.
+- Font Awesome icons, entrance and scroll-reveal animations (disabled with reduced motion) and responsive layout.
+- Space-gray palette (dark `#1C1C1E`/`#2C2C2E`, cool light grays) with WCAG AA contrast, including a dedicated `on_accent` color for buttons.
+- Mobile/tablet navigation as a bottom tab bar (4 tabs + a "More" sheet); segmented ES/EN switch and light/dark/auto theme selector.
+- Prefilled subject and body in the contact `mailto:` links (per language).
+- Skip-to-content link, `aria-current` on the active section, `theme-color` per color scheme.
+- Social card (1200x630) for Open Graph/Twitter, bilingual `404.html` (noindex, kept out of the sitemap).
+- Performance: Poppins self-hosted (no Google Fonts request), project images converted to WebP (about 11 MB to 220 KB), local avatar. Lighthouse 100/100/100/100 on mobile and desktop.
+- `make check` verifies ES/EN content parity and referenced images.
 - Hosting config: `trailingSlash: false`, clean URLs, cache headers. Makefile reduced to the Jaspr workflow.
 
 ### Removed

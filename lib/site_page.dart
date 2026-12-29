@@ -44,8 +44,11 @@ Component _ext(String href, String label, {String? cls, String? icon, bool brand
 
 /// One fully pre-rendered page (one language). All content comes from the JSON config.
 class SitePage extends StatelessComponent {
-  const SitePage(this.lang, {super.key});
+  const SitePage(this.lang, {this.notFound = false, super.key});
   final SiteLang lang;
+
+  /// Renders the bilingual 404 page instead of the site (moved to 404.html by `make build`).
+  final bool notFound;
 
   @override
   Component build(BuildContext context) {
@@ -58,15 +61,18 @@ class SitePage extends StatelessComponent {
     final labels = layout['navigation_labels'] as J;
     final ui = layout['ui_texts'] as J;
 
+    if (notFound) return _notFound(c, other);
+
     return Component.fragment([
       Document.html(attributes: {'lang': lang.code}),
       _head(c, other),
+      a(href: '#main', classes: 'skip', [_t(ui['skip_to_content'] as String)]),
       div(classes: 'scrim', const []),
       header(classes: 'nav', [
         div(classes: 'bar', [
-          a(href: lang.path, classes: 'logo', [
-            img(src: '/${info['logo_light_url']}', alt: info['name'] as String, classes: 'logo-for-light', height: 44),
-            img(src: '/${info['logo_dark_url']}', alt: '', classes: 'logo-for-dark', height: 44),
+          a(href: lang.path, classes: 'logo', attributes: {'aria-label': info['name'] as String}, [
+            img(src: '/${info['logo_light_url']}', alt: info['name'] as String, classes: 'logo-for-light', width: 95, height: 44),
+            img(src: '/${info['logo_dark_url']}', alt: '', classes: 'logo-for-dark', width: 95, height: 44),
           ]),
           nav(classes: 'links', [
             for (final (i, k) in order.where((k) => show(k) && labels[k == 'hero' ? 'home' : k] != null).indexed)
@@ -77,32 +83,38 @@ class SitePage extends StatelessComponent {
               ),
             button(
               classes: 'more-btn',
-              attributes: {'type': 'button', 'aria-expanded': 'false', 'aria-label': '${labels['more']}'},
-              [_ico('ellipsis', 'i-open'), _ico('xmark', 'i-close'), span([_t(labels['more'] as String)])],
+              attributes: {'type': 'button', 'aria-expanded': 'false', 'aria-label': '${ui['more_menu']}'},
+              [_ico('ellipsis', 'i-open'), _ico('xmark', 'i-close'), span([_t(ui['more_menu'] as String)])],
             ),
           ]),
           div(classes: 'tools', [
-            a(
-              href: other.path,
-              attributes: {'hreflang': other.code, 'lang': other.code, 'title': '${ui['language_tooltip']}'},
-              classes: 'icon-btn',
-              [_t(other.code.toUpperCase())],
-            ),
-            button(
-              classes: 'icon-btn theme-toggle',
-              attributes: {
-                'type': 'button',
-                'data-mode': 'auto',
-                'title': '${ui['theme_tooltip']}',
-                'aria-label': '${ui['theme_tooltip']}',
-                'data-labels': '${ui['theme_auto']}|${ui['theme_light']}|${ui['theme_dark']}',
-              },
-              [_ico('circle-half-stroke', 'm-auto'), _ico('sun', 'm-light'), _ico('moon', 'm-dark')],
-            ),
+            div(classes: 'seg', attributes: {'role': 'group', 'title': '${ui['language_tooltip']}'}, [
+              for (final l in [spanish, english])
+                l == lang
+                    ? span(classes: 'on', attributes: {'aria-current': 'true'}, [_t(l.code.toUpperCase())])
+                    : a(
+                        href: l.path,
+                        attributes: {'hreflang': l.code, 'aria-label': '${l.code.toUpperCase()} · ${ui['language_tooltip']}'},
+                        [_t(l.code.toUpperCase())],
+                      ),
+            ]),
+            div(classes: 'seg theme-seg', attributes: {'role': 'group', 'aria-label': '${ui['theme_tooltip']}'}, [
+              for (final (mode, icon, key) in [('light', 'sun', 'theme_light'), ('dark', 'moon', 'theme_dark'), ('auto', 'circle-half-stroke', 'theme_auto')])
+                button(
+                  attributes: {
+                    'type': 'button',
+                    'data-theme-set': mode,
+                    'aria-pressed': 'false',
+                    'title': '${ui[key]}',
+                    'aria-label': '${ui[key]}',
+                  },
+                  [_ico(icon)],
+                ),
+            ]),
           ]),
         ]),
       ]),
-      main_([
+      main_(id: 'main', [
         for (final k in order)
           if (show(k)) ?_section(k, c),
       ]),
@@ -115,22 +127,53 @@ class SitePage extends StatelessComponent {
     ]);
   }
 
+  Component _notFound(J c, SiteLang other) {
+    final info = c['personal_info'] as J;
+    final texts = [
+      for (final l in [lang, other]) ((configFor(l)['layout'] as J)['ui_texts'] as J),
+    ];
+    return Component.fragment([
+      Document.html(attributes: {'lang': lang.code}),
+      _head(c, other),
+      main_(classes: 'not-found', [
+        a(href: '/', classes: 'logo', attributes: {'aria-label': info['name'] as String}, [
+          img(src: '/${info['logo_light_url']}', alt: info['name'] as String, classes: 'logo-for-light', width: 95, height: 44),
+          img(src: '/${info['logo_dark_url']}', alt: '', classes: 'logo-for-dark', width: 95, height: 44),
+        ]),
+        p(classes: 'nf-code', [_t('404')]),
+        for (final (i, t) in texts.indexed) ...[
+          h1(attributes: {'lang': i == 0 ? lang.code : other.code}, [_t(t['not_found_title'] as String)]),
+          p(classes: 'muted', [_t(t['not_found_message'] as String)]),
+        ],
+        div(classes: 'nf-actions', [
+          for (final (i, t) in texts.indexed)
+            a(href: i == 0 ? '/' : other.path, classes: i == 0 ? 'btn' : 'btn ghost', [_ico('house'), _t(t['not_found_home'] as String)]),
+        ]),
+      ]),
+    ]);
+  }
+
   Component _head(J c, SiteLang other) {
     final meta = c['meta'] as J;
     final info = c['personal_info'] as J;
     final url = urlFor(lang);
-    final image = info['avatar_url'] as String;
+    final image = ((seo['open_graph'] as J)['image']) as String;
+    final avatar = '$baseUrl/${info['avatar_url']}';
     final og = {
       'og:type': 'website',
       'og:url': url,
       'og:title': meta['title'],
       'og:description': meta['description'],
       'og:image': image,
+      'og:image:width': '1200',
+      'og:image:height': '630',
+      'og:image:alt': (seo['open_graph'] as J)['image_alt'],
       'og:site_name': meta['site_name'],
       'og:locale': meta['locale'],
       'twitter:title': meta['title'],
       'twitter:description': meta['description'],
       'twitter:image': image,
+      'twitter:image:alt': (seo['twitter'] as J)['image_alt'],
       'twitter:creator': meta['twitter_handle'],
     };
     final theme = c['theme'] as J;
@@ -141,7 +184,7 @@ class SitePage extends StatelessComponent {
       'jobTitle': info['title'],
       'description': meta['structured_description'],
       'url': baseUrl,
-      'image': image,
+      'image': avatar,
       'address': {'@type': 'PostalAddress', 'addressLocality': meta['city'], 'addressCountry': meta['country']},
       'sameAs': [for (final s in _list(c['social_links'])) s['url']],
       'knowsAbout': [
@@ -155,11 +198,12 @@ class SitePage extends StatelessComponent {
         'description': meta['description'] as String,
         'keywords': meta['keywords'] as String,
         'author': info['name'] as String,
-        'robots': 'index, follow',
+        'robots': notFound ? 'noindex, follow' : 'index, follow',
         'twitter:card': 'summary_large_image',
-        'theme-color': (theme['light_colors'] as J)['primary'] as String,
       },
       children: [
+        Component.element(tag: 'meta', attributes: {'name': 'theme-color', 'content': '${(theme['light_colors'] as J)['background']}', 'media': '(prefers-color-scheme: light)'}),
+        Component.element(tag: 'meta', attributes: {'name': 'theme-color', 'content': '${(theme['dark_colors'] as J)['background']}', 'media': '(prefers-color-scheme: dark)'}),
         link(rel: 'canonical', href: url),
         link(rel: 'alternate', href: urlFor(spanish), attributes: {'hreflang': 'es'}),
         link(rel: 'alternate', href: urlFor(english), attributes: {'hreflang': 'en'}),
@@ -170,11 +214,8 @@ class SitePage extends StatelessComponent {
         link(rel: 'icon', href: '/icons/favicon-96x96.png', attributes: {'sizes': '96x96', 'type': 'image/png'}),
         link(rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png'),
         link(rel: 'manifest', href: '/icons/site.webmanifest'),
-        link(
-          rel: 'stylesheet',
-          href:
-              'https://fonts.googleapis.com/css2?family=${(theme['font_family'] as String).replaceAll(' ', '+')}:wght@400;600;700&display=swap',
-        ),
+        for (final w in ['400', '600'])
+          link(rel: 'preload', href: '/fonts/latin-$w-normal.woff2', attributes: {'as': 'font', 'type': 'font/woff2', 'crossorigin': ''}),
         link(rel: 'stylesheet', href: '/styles.css'),
         Component.element(tag: 'style', children: [RawText(_themeCss(theme))]),
         Component.element(
@@ -479,7 +520,7 @@ class SitePage extends StatelessComponent {
         _social(c),
       ]),
       div(classes: 'hero-photo', [
-        img(src: info['avatar_url'] as String, alt: info['name'] as String, classes: 'avatar', width: 320, height: 320),
+        img(src: '/${info['avatar_url']}', alt: info['name'] as String, classes: 'avatar', width: 320, height: 320, attributes: {'fetchpriority': 'high'}),
       ]),
     ]);
   }

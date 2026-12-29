@@ -22,6 +22,7 @@ Future<void> main() async {
               builder: (context, state) => SitePage(l),
               settings: RouteSettings(changeFreq: ChangeFreq.monthly, priority: l == spanish ? 1.0 : 0.8),
             ),
+          Route(path: '/404', builder: (context, state) => const SitePage(spanish, notFound: true)),
         ],
       ),
     ),

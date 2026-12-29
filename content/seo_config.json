@@ -37,8 +37,8 @@
     "type": "website",
     "title": "René Sandoval - Ingeniero de Software | GDG Lead Organizer",
     "description": "Ingeniero de Software experto con 13+ años creando soluciones móviles, web y backend. Lead Organizer de GDG y activista tecnológico en México.",
-    "image": "https://avatars.githubusercontent.com/u/5307015?v=4",
-    "image_alt": "René Sandoval - Foto de Perfil Ingeniero de Software",
+    "image": "https://renes.dev/images/og-card.png",
+    "image_alt": "René Sandoval - Ingeniero de Software y GDG Lead Organizer",
     "url": "https://renes.dev",
     "site_name": "René Sandoval",
     "locale": "es-ES",
@@ -48,8 +48,8 @@
     "card": "summary_large_image",
     "title": "René Sandoval - Ingeniero de Software | GDG Lead Organizer",
     "description": "Ingeniero de Software experto con 13+ años creando soluciones móviles, web y backend. Lead Organizer de GDG y activista tecnológico en México.",
-    "image": "https://avatars.githubusercontent.com/u/5307015?v=4",
-    "image_alt": "René Sandoval - Foto de Perfil Ingeniero de Software",
+    "image": "https://renes.dev/images/og-card.png",
+    "image_alt": "René Sandoval - Ingeniero de Software y GDG Lead Organizer",
     "creator": "@resand91",
     "site": "@resand91"
   },
@@ -84,7 +84,7 @@
       "country_code": "MX"
     },
     "url": "https://renes.dev",
-    "image": "https://avatars.githubusercontent.com/u/5307015?v=4",
+    "image": "https://renes.dev/images/og-card.png",
     "same_as": [
       "https://www.linkedin.com/in/resand91",
       "https://github.com/resand",

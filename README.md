@@ -60,4 +60,6 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE).
 
 ## 🙏 Credits
 
+Poppins (`web/fonts/`) is self-hosted under the [SIL Open Font License](https://openfontlicense.org).
+
 UI and brand icons in `web/icons/ui/` are from [Font Awesome Free](https://fontawesome.com) (icons: CC BY 4.0).

@@ -1,27 +1,22 @@
-// Theme toggle (auto -> light -> dark), active-section pill, reveal-on-scroll, header shadow and back-to-top.
+// Theme selector (light / dark / auto), active-section pill, reveal-on-scroll, header shadow and back-to-top.
 (function () {
   var root = document.documentElement;
-  var btn = document.querySelector('.theme-toggle');
-  if (btn) {
-    var labels = btn.dataset.labels.split('|');
-    var modes = ['auto', 'light', 'dark'];
-    var cur = function () { return root.dataset.theme || 'auto'; };
-    var paint = function () {
-      var m = cur();
-      btn.dataset.mode = m;
-      var l = labels[modes.indexOf(m)];
-      btn.title = btn.title.split(' · ')[0] + ' · ' + l;
-    };
-    paint();
-    btn.addEventListener('click', function () {
-      var next = modes[(modes.indexOf(cur()) + 1) % 3];
+  var themeBtns = document.querySelectorAll('[data-theme-set]');
+  var paint = function () {
+    var m = root.dataset.theme || 'auto';
+    themeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.themeSet === m); });
+  };
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = b.dataset.themeSet;
       try {
-        if (next === 'auto') { delete root.dataset.theme; localStorage.removeItem('theme'); }
-        else { root.dataset.theme = next; localStorage.setItem('theme', next); }
+        if (m === 'auto') { delete root.dataset.theme; localStorage.removeItem('theme'); }
+        else { root.dataset.theme = m; localStorage.setItem('theme', m); }
       } catch (e) {}
       paint();
     });
-  }
+  });
+  paint();
 
   var bar = document.querySelector('.links');
   var moreBtn = document.querySelector('.more-btn');
@@ -42,9 +37,10 @@
   var spy = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting && links[e.target.id]) {
-        Object.values(links).forEach(function (a) { a.classList.remove('active'); });
+        Object.values(links).forEach(function (a) { a.classList.remove('active'); a.removeAttribute('aria-current'); });
         var cur = links[e.target.id];
         cur.classList.add('active');
+        cur.setAttribute('aria-current', 'true');
         if (moreBtn) moreBtn.classList.toggle('active', cur.classList.contains('more'));
         if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: cur.offsetLeft - (bar.clientWidth - cur.offsetWidth) / 2, behavior: 'smooth' });
       }
