@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 - Flutter app, HTML template processing scripts and the tracked `node_modules` folder.
+- Google Analytics: the site no longer loads third-party scripts or sets tracking cookies.
 
 ## [1.9.3] - 2026-12-28
 

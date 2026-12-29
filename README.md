@@ -35,7 +35,7 @@ Requirements: Dart SDK 3.10+ and the Firebase CLI (for deploys).
 |------|---------|
 | `content/website_config_default.json` | Spanish content, layout, labels and theme colors |
 | `content/website_config_english.json` | English content |
-| `content/seo_config.json` | Base URL, analytics id and SEO defaults |
+| `content/seo_config.json` | Base URL and SEO defaults |
 
 Section order and visibility come from `layout.section_order` and `layout.show_*_section`. Project images live in `web/images/projects/` and are referenced from the JSON.
 

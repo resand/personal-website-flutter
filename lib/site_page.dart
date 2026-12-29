@@ -250,28 +250,8 @@ class SitePage extends StatelessComponent {
           ],
         ),
         Component.element(tag: 'script', attributes: {'src': '/site.js?v=$_build', 'defer': ''}),
-        _analytics(),
       ],
     );
-  }
-
-  Component _analytics() {
-    final id = (seo['analytics'] as J)['google_analytics_id'] as String?;
-    if (id == null || id.isEmpty) return const Component.fragment([]);
-    return Component.fragment([
-      Component.element(
-        tag: 'script',
-        attributes: {'async': '', 'src': 'https://www.googletagmanager.com/gtag/js?id=$id'},
-      ),
-      Component.element(
-        tag: 'script',
-        children: [
-          RawText(
-            "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','$id');",
-          ),
-        ],
-      ),
-    ]);
   }
 
   /// CSS variables built from the theme colors in the JSON (light by default, dark via media query).

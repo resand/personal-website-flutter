@@ -100,26 +100,5 @@
     "orientation": "portrait",
     "scope": "/",
     "start_url": "/"
-  },
-  "analytics": {
-    "google_analytics_id": "G-26TNM1F3EV",
-    "gtag_config": {
-      "page_title": "René Sandoval - Ingeniero de Software",
-      "content_group1": "Sitio Web",
-      "language": "es",
-      "country": "MX"
-    }
-  },
-  "performance": {
-    "preconnect_domains": [
-      "https://fonts.googleapis.com",
-      "https://fonts.gstatic.com",
-      "https://avatars.githubusercontent.com",
-      "https://www.googletagmanager.com"
-    ],
-    "dns_prefetch_domains": [
-      "https://medium.com",
-      "https://api.github.com"
-    ]
   }
 }
