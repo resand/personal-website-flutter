@@ -434,7 +434,6 @@ class SitePage extends StatelessComponent {
         ]),
         p(classes: 'muted', [_t(ct['follow_social'] as String)]),
         _social(c),
-        p(classes: 'muted small', [_t(ct['open_opportunities'] as String)]),
       ]),
     ]);
   }
@@ -567,9 +566,6 @@ class SitePage extends StatelessComponent {
     final f = c['footer'] as J;
     final info = c['personal_info'] as J;
     return footer([
-      p([_t(f['tagline'] as String)]),
-      p(classes: 'muted', [_t(f['connect_title'] as String)]),
-      _social(c),
       p(classes: 'muted small', [_t('© ${DateTime.now().year} ${info['name']}. ${f['copyright_text']}.')]),
       p(classes: 'muted small made-with', [
         _t('${f['made_with_text']} '),

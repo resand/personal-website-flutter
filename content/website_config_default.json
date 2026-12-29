@@ -597,7 +597,6 @@
       "coffee_question": "¿Tomamos un café?",
       "project_description": "¿Quieres impulsar un producto digital, optimizar tu arquitectura o colaborar en un proyecto innovador? Conversemos.",
       "follow_social": "Sígueme en redes sociales",
-      "open_opportunities": "Siempre estoy abierto a discutir nuevas oportunidades, proyectos interesantes o simplemente charlar sobre tecnología.",
       "send_message": "Enviar mensaje",
       "email_subject": "Contacto desde renes.dev",
       "email_body": "Hola René,\n\nVi tu sitio web y me gustaría conversar sobre:\n\n"
@@ -626,8 +625,6 @@
     "education": "Instituto Tecnológico de Campeche"
   },
   "footer": {
-    "tagline": "Arquitecto de software y desarrollador apasionado, creando soluciones escalables y experiencias de usuario excepcionales",
-    "connect_title": "Conecta conmigo",
     "copyright_text": "Todos los derechos reservados",
     "made_with_text": "Hecho con",
     "with_text": "con",

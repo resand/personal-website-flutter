@@ -81,7 +81,7 @@ h1{font-size:clamp(2.2rem,5vw,3.4rem);margin:.1rem 0}
 @media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center;min-height:auto;padding-top:2rem}.hero-photo{order:-1}.actions,.socials{justify-content:center}}
 .socials{display:flex;gap:.5rem;list-style:none;padding:0;margin:.5rem 0;flex-wrap:wrap}
 .socials .icon-btn{width:2.5rem;height:2.5rem;font-size:1.05rem;border-radius:50%}
-footer .socials,.contact .socials{justify-content:center}
+.contact .socials{justify-content:center}
 
 /* buttons / chips */
 .btn{display:inline-flex;align-items:center;background:var(--accent);color:var(--on-accent);padding:.5rem 1.1rem;border-radius:999px;text-decoration:none;font-size:.9rem;font-weight:600;border:1px solid var(--accent);transition:transform .2s,box-shadow .2s,background .2s}
@@ -135,7 +135,7 @@ h2::after{content:"";position:absolute;left:50%;bottom:0;width:3.2rem;height:3px
 /* contact / footer */
 .contact{text-align:center;padding:2.5rem 1.5rem}
 .contact h3{color:var(--secondary);font-weight:500}
-footer{text-align:center;padding:2.5rem 1.25rem;border-top:1px solid color-mix(in srgb,var(--secondary) 35%,transparent)}
+footer{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.5rem;text-align:center;padding:1.5rem 1.25rem;border-top:1px solid color-mix(in srgb,var(--secondary) 35%,transparent)}
 .to-top{position:fixed;right:1.2rem;bottom:1.2rem;width:2.6rem;height:2.6rem;border-radius:12px;border:1px solid color-mix(in srgb,var(--secondary) 45%,transparent);background:var(--surface);color:var(--on-surface);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s}
 .to-top.show{opacity:1;pointer-events:auto;transform:none}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -165,6 +165,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .nf-block .btn{margin-top:1.1rem}
 .js[data-nf=es] .nf-block[data-l=en],.js[data-nf=en] .nf-block[data-l=es]{display:none}
 
-.made-with .heart{color:var(--error);animation:beat 1.6s ease-in-out infinite}
+.made-with .heart{margin:0 .15rem;color:var(--error);animation:beat 1.6s ease-in-out infinite}
 .made-with a{text-decoration:underline;text-underline-offset:3px}
 @keyframes beat{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
