@@ -630,6 +630,10 @@
     "connect_title": "Conecta conmigo",
     "copyright_text": "Todos los derechos reservados",
     "made_with_text": "Hecho con",
-    "with_text": "con"
+    "with_text": "con",
+    "stack": [
+      { "name": "Dart", "url": "https://dart.dev" },
+      { "name": "Jaspr", "url": "https://jaspr.site" }
+    ]
   }
 }

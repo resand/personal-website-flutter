@@ -571,6 +571,15 @@ class SitePage extends StatelessComponent {
       p(classes: 'muted', [_t(f['connect_title'] as String)]),
       _social(c),
       p(classes: 'muted small', [_t('© ${DateTime.now().year} ${info['name']}. ${f['copyright_text']}.')]),
+      p(classes: 'muted small made-with', [
+        _t('${f['made_with_text']} '),
+        _ico('heart', 'heart'),
+        _t(' ${f['with_text']} '),
+        for (final (i, t) in _list(f['stack']).indexed) ...[
+          if (i > 0) _t(i == _list(f['stack']).length - 1 ? ' & ' : ', '),
+          _ext(t['url'] as String, t['name'] as String, cls: 'plain'),
+        ],
+      ]),
     ]);
   }
 }

@@ -61,7 +61,7 @@ section[id]{scroll-margin-top:5rem}
 .js .links.open{display:grid;grid-template-columns:repeat(4,1fr);gap:.25rem;border-radius:18px 18px 0 0;max-height:70vh;overflow-y:auto;padding-top:.8rem}
 .js .links.open a.more{display:flex}
 .js .links.open a,.js .links.open .more-btn{min-width:0;padding:.7rem .2rem}
-.scrim{display:block;position:fixed;inset:0;z-index:25;background:#0007;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim{display:block;position:fixed;inset:0;z-index:15;background:#0007;opacity:0;pointer-events:none;transition:opacity .25s}
 body.menu-open .scrim{opacity:1;pointer-events:auto}
 body{padding-bottom:4.6rem}
 .to-top{bottom:5.4rem}
@@ -162,3 +162,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .nf-code{font-size:clamp(5rem,22vw,9rem);font-weight:700;line-height:1;margin:1.5rem 0 .5rem;color:var(--accent)}
 .not-found h1{font-size:1.5rem;margin:.6rem 0 0}
 .nf-actions{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.4rem}
+
+.made-with .heart{color:var(--error);animation:beat 1.6s ease-in-out infinite}
+.made-with a{text-decoration:underline;text-underline-offset:3px}
+@keyframes beat{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
