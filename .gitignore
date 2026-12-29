@@ -55,3 +55,6 @@ firebase-debug.log
 .env
 .env.local
 .env.production.local
+
+node_modules/
+/build/

@@ -1,43 +1,13 @@
 {
   "hosting": {
-    "public": "build/web",
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**"
-    ],
-    "rewrites": [
-      {
-        "source": "/privacy-tabline",
-        "destination": "/privacy-tabline.html"
-      },
-      {
-        "source": "/privacy-gdg-community",
-        "destination": "/privacy-gdg-community.html"
-      },
-      {
-        "source": "!**/*.@(js|css|html|json|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot)",
-        "destination": "/index.html"
-      }
-    ],
+    "public": "build/jaspr",
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", ".build.manifest", "packages/**"],
     "headers": [
       {
-        "source": "**/*.@(js|css|woff2)",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "max-age=604800"
-          }
-        ]
-      },
-      {
-        "source": "**/*.@(env|json)",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "no-cache, no-store, must-revalidate"
-          }
-        ]
+        "source": "**/*.@(css|js|woff2|png|jpg|jpeg|svg|ico|webp)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
       }
     ]
   }

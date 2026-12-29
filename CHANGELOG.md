@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-29
+
+### Changed
+- **Migrated the site from Flutter Web to Jaspr (Dart, static pre-rendering)** so search engines receive real HTML instead of a canvas.
+- One URL per language: `/` (Spanish) and `/en` (English), with canonical, `hreflang`, Open Graph/Twitter tags, JSON-LD `Person` data and a generated `sitemap.xml`.
+- Content, colors and labels still come from the JSON config (now in `content/`).
+- Blog posts from Medium are fetched at build time.
+- New theme toggle (auto/light/dark), active section highlight in the navigation and responsive layout.
+- Hosting config: `trailingSlash: false`, clean URLs, cache headers. Makefile reduced to the Jaspr workflow.
+
+### Removed
+- Flutter app, HTML template processing scripts and the tracked `node_modules` folder.
+
 ## [1.9.3] - 2026-12-28
 
 ### Changed
