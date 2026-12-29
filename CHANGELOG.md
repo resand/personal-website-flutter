@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CSS/JS URLs carry a per-build version so a release is never mixed with week-old cached files.
 - Unknown URLs return a real 404 (the Flutter app answered 200 for everything).
 - Contact card and footer no longer repeat the social links and the same call to action.
+- Card images use a fixed 16:9 ratio, so navigation lands exactly on the chosen section.
 - Privacy pages use the self-hosted font.
 - `.env.firebase` is no longer tracked (it only held the public project id, already in `.firebaserc`).
 - Hosting config: `trailingSlash: false`, clean URLs, cache headers. Makefile reduced to the Jaspr workflow.
