@@ -12,6 +12,12 @@ Component _t(String s) => Component.text(s);
 List<J> _list(Object? o) => (o as List? ?? const []).cast<J>();
 
 /// Font Awesome icon rendered as a CSS mask (inherits the text color).
+const _navIcons = {
+  'hero': 'house', 'about': 'user', 'projects': 'folder-open', 'skills': 'gears',
+  'experience': 'briefcase', 'volunteering': 'hand-holding-heart', 'education': 'graduation-cap',
+  'certifications': 'award', 'blog': 'newspaper', 'contact': 'envelope',
+};
+
 Component _ico(String name, [String? cls]) => span(
   classes: 'ico ${cls ?? ''}'.trim(),
   attributes: {'style': '--i:url(/icons/ui/$name.svg)', 'aria-hidden': 'true'},
@@ -57,7 +63,7 @@ class SitePage extends StatelessComponent {
           nav(classes: 'links', [
             for (final k in order)
               if (show(k) && labels[k == 'hero' ? 'home' : k] != null)
-                a(href: '#$k', [_t(labels[k == 'hero' ? 'home' : k] as String)]),
+                a(href: '#$k', [_ico(_navIcons[k] ?? 'link'), span([_t(labels[k == 'hero' ? 'home' : k] as String)])]),
           ]),
           div(classes: 'tools', [
             a(

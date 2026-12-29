@@ -29,7 +29,10 @@
     entries.forEach(function (e) {
       if (e.isIntersecting && links[e.target.id]) {
         Object.values(links).forEach(function (a) { a.classList.remove('active'); });
-        links[e.target.id].classList.add('active');
+        var cur = links[e.target.id];
+        cur.classList.add('active');
+        var bar = cur.parentNode;
+        if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: cur.offsetLeft - (bar.clientWidth - cur.offsetWidth) / 2, behavior: 'smooth' });
         links[e.target.id].scrollIntoView({ block: 'nearest', inline: 'center' });
       }
     });
