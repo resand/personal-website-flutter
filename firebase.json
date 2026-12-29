@@ -1,41 +1,60 @@
 {
   "hosting": {
-    "public": "build/web",
+    "public": "build/jaspr",
+    "cleanUrls": true,
+    "trailingSlash": false,
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
-    ],
-    "rewrites": [
-      {
-        "source": "/privacy-tabline",
-        "destination": "/privacy-tabline.html"
-      },
-      {
-        "source": "/privacy-gdg-community",
-        "destination": "/privacy-gdg-community.html"
-      },
-      {
-        "source": "!**/*.@(js|css|html|json|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot)",
-        "destination": "/index.html"
-      }
+      "**/node_modules/**",
+      ".build.manifest",
+      "packages/**"
     ],
     "headers": [
       {
-        "source": "**/*.@(js|css|woff2)",
+        "source": "**",
         "headers": [
           {
-            "key": "Cache-Control",
-            "value": "max-age=604800"
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+          },
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "X-Frame-Options",
+            "value": "DENY"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "strict-origin-when-cross-origin"
+          },
+          {
+            "key": "Permissions-Policy",
+            "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+          },
+          {
+            "key": "Cross-Origin-Opener-Policy",
+            "value": "same-origin"
           }
         ]
       },
       {
-        "source": "**/*.@(env|json)",
+        "source": "**/*.@(css|js|woff2|png|jpg|jpeg|svg|ico|webp)",
         "headers": [
           {
             "key": "Cache-Control",
-            "value": "no-cache, no-store, must-revalidate"
+            "value": "public, max-age=604800"
+          }
+        ]
+      },
+      {
+        "source": "/llms.txt",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
           }
         ]
       }

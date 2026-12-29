@@ -1,0 +1,114 @@
+{
+  "base_url": "https://renes.dev",
+  "social_image_url": "images/og-card.png",
+  "personal_info": {
+    "name": "René Sandoval",
+    "years_of_experience": "13+",
+    "email": "resand91@gmail.com",
+    "avatar_url": "images/avatar.webp",
+    "logo_light_url": "images/logos/logo-light.png",
+    "logo_dark_url": "images/logos/logo_dark.png"
+  },
+  "social_links": [
+    {
+      "platform": "linkedin",
+      "url": "https://www.linkedin.com/in/resand91"
+    },
+    {
+      "platform": "github",
+      "url": "https://github.com/resand"
+    },
+    {
+      "platform": "medium",
+      "url": "https://medium.com/@resand"
+    },
+    {
+      "platform": "x",
+      "url": "https://x.com/resand91"
+    },
+    {
+      "platform": "instagram",
+      "url": "https://instagram.com/resand91"
+    }
+  ],
+  "certifications": [
+    "CCNA: Introduction to Networks",
+    "CCNA: Switching, Routing, and Wireless Essentials",
+    "Scrum Foundation Professional Certification - SFPC",
+    "edX Honor Code Certificate for the Mobile Devices for Territory Management course"
+  ],
+  "theme": {
+    "font_family": "Poppins",
+    "light_colors": {
+      "primary": "#3A3A3C",
+      "secondary": "#636366",
+      "accent": "#047857",
+      "background": "#F5F5F7",
+      "surface": "#FFFFFF",
+      "on_primary": "#FFFFFF",
+      "on_secondary": "#FFFFFF",
+      "on_background": "#1D1D1F",
+      "on_surface": "#3A3A3C",
+      "error": "#EF4444",
+      "on_error": "#FFFFFF",
+      "on_accent": "#FFFFFF"
+    },
+    "dark_colors": {
+      "primary": "#D1D1D6",
+      "secondary": "#98989D",
+      "accent": "#10B981",
+      "background": "#1C1C1E",
+      "surface": "#2C2C2E",
+      "on_primary": "#1C1C1E",
+      "on_secondary": "#1C1C1E",
+      "on_background": "#F5F5F7",
+      "on_surface": "#F5F5F7",
+      "error": "#EF4444",
+      "on_error": "#FFFFFF",
+      "on_accent": "#04130D"
+    }
+  },
+  "layout": {
+    "section_order": [
+      "hero",
+      "about",
+      "projects",
+      "skills",
+      "experience",
+      "volunteering",
+      "education",
+      "certifications",
+      "blog",
+      "contact"
+    ]
+  },
+  "blog_config": {
+    "max_posts_to_show": 6,
+    "sources": [
+      {
+        "name": "Medium",
+        "username": "resand",
+        "rss_url": "https://medium.com/feed/@resand",
+        "enabled": true
+      }
+    ]
+  },
+  "footer": {
+    "stack": [
+      {
+        "name": "Dart",
+        "url": "https://dart.dev"
+      },
+      {
+        "name": "Jaspr",
+        "url": "https://jaspr.site"
+      }
+    ]
+  },
+  "meta": {
+    "site_name": "René Sandoval Website",
+    "twitter_handle": "@resand91",
+    "city": "Campeche",
+    "country": "MX"
+  }
+}
