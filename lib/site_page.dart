@@ -141,14 +141,12 @@ class SitePage extends StatelessComponent {
           img(src: '/${info['logo_dark_url']}', alt: '', classes: 'logo-for-dark', width: 95, height: 44),
         ]),
         p(classes: 'nf-code', [_t('404')]),
-        for (final (i, t) in texts.indexed) ...[
-          h1(attributes: {'lang': i == 0 ? lang.code : other.code}, [_t(t['not_found_title'] as String)]),
-          p(classes: 'muted', [_t(t['not_found_message'] as String)]),
-        ],
-        div(classes: 'nf-actions', [
-          for (final (i, t) in texts.indexed)
-            a(href: i == 0 ? '/' : other.path, classes: i == 0 ? 'btn' : 'btn ghost', [_ico('house'), _t(t['not_found_home'] as String)]),
-        ]),
+        for (final (i, t) in texts.indexed)
+          div(classes: 'nf-block', attributes: {'data-l': i == 0 ? lang.code : other.code, 'lang': i == 0 ? lang.code : other.code}, [
+            h1([_t(t['not_found_title'] as String)]),
+            p(classes: 'muted', [_t(t['not_found_message'] as String)]),
+            a(href: i == 0 ? lang.path : other.path, classes: i == 0 ? 'btn' : 'btn ghost', [_ico('house'), _t(t['not_found_home'] as String)]),
+          ]),
       ]),
     ]);
   }
@@ -226,7 +224,7 @@ class SitePage extends StatelessComponent {
         Component.element(
           tag: 'script',
           children: [
-            RawText("document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}"),
+            RawText("var r=document.documentElement,p=location.pathname;r.classList.add('js');r.dataset.nf=/^\\/en(\\/|\$)/.test(p)||/^en/i.test(navigator.language)?'en':'es';try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}"),
           ],
         ),
         Component.element(tag: 'script', attributes: {'src': '/site.js', 'defer': ''}),
