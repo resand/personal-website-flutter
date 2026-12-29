@@ -14,6 +14,10 @@ void _edit(String path, String Function(String) change) {
   file.writeAsStringSync(change(file.readAsStringSync()));
 }
 
+/// A line break becomes one space, which HTML and CSS treat the same way. Inline scripts must end
+/// statements with `;` and avoid `//` comments.
+String _oneLine(String s) => s.trim().replaceAll(RegExp(r'\s*\n\s*'), ' ');
+
 Future<void> main() async {
   // Firebase serves /404.html for unknown URLs.
   File('$_out/404/index.html').renameSync('$_out/404.html');
@@ -22,9 +26,11 @@ Future<void> main() async {
 
   // ponytail: whitespace and comments only; Brotli does the rest, so a real minifier saves < 0.5 KB more.
   for (final page in ['index.html', 'en/index.html', '404.html']) {
-    _edit(page, (s) => s.replaceAll(RegExp(r'\n[ \t]+(?=<)'), '\n'));
+    _edit(page, (s) => _oneLine(s.replaceAll(RegExp(r'<!--.*?-->', dotAll: true), '')));
   }
-  _edit('styles.css', (s) => s.replaceAll(RegExp(r'/\*.*?\*/', dotAll: true), '').replaceAll(RegExp(r'\s*\n\s*'), ' '));
+  _edit('styles.css', (s) => _oneLine(s.replaceAll(RegExp(r'/\*.*?\*/', dotAll: true), '')));
+  // Line breaks stay in the script: joining lines is only safe with a real JS parser.
+  _edit('site.js', (s) => s.replaceAll(RegExp(r'^\s*(//.*)?\n|^[ \t]+', multiLine: true), ''));
 
   await _writeLlms();
 }
