@@ -23,6 +23,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Social card (1200x630) for Open Graph/Twitter, bilingual `404.html` (noindex, kept out of the sitemap).
 - Performance: Poppins self-hosted (no Google Fonts request), project images converted to WebP (about 11 MB to 220 KB), local avatar. Lighthouse 100/100/100/100 on mobile and desktop.
 - `make check` verifies ES/EN content parity and referenced images.
+- Security headers on Hosting: Content-Security-Policy, `nosniff`, frame denial, Referrer-Policy, Permissions-Policy, COOP.
+- Structured data as `ProfilePage` + `Person` + `WebSite`; `llms.txt` generated from the content at build time.
+- CSS/JS URLs carry a per-build version so a release is never mixed with week-old cached files.
+- Unknown URLs return a real 404 (the Flutter app answered 200 for everything).
+- Privacy pages use the self-hosted font.
+- `.env.firebase` is no longer tracked (it only held the public project id, already in `.firebaserc`).
 - Hosting config: `trailingSlash: false`, clean URLs, cache headers. Makefile reduced to the Jaspr workflow.
 
 ### Removed

@@ -12,6 +12,9 @@ Component _t(String s) => Component.text(s);
 List<J> _list(Object? o) => (o as List? ?? const []).cast<J>();
 
 /// Font Awesome icon rendered as a CSS mask (inherits the text color).
+/// Cache buster: CSS/JS are cached for 7 days, so each build needs new URLs.
+final _build = (DateTime.now().millisecondsSinceEpoch ~/ 1000).toRadixString(36);
+
 /// Sections shown as tabs on mobile; the rest go under "More".
 const _mainTabs = 4;
 
@@ -175,9 +178,9 @@ class SitePage extends StatelessComponent {
       'twitter:creator': meta['twitter_handle'],
     };
     final theme = c['theme'] as J;
-    final ld = {
-      '@context': 'https://schema.org',
+    final person = {
       '@type': 'Person',
+      '@id': '$baseUrl/#person',
       'name': info['name'],
       'jobTitle': info['title'],
       'description': meta['structured_description'],
@@ -189,6 +192,20 @@ class SitePage extends StatelessComponent {
         for (final cat in _list((c['skills'] as J)['categories']))
           for (final s in _list(cat['skills'])) s['name'],
       ],
+      'alumniOf': [
+        for (final e in _list(c['education'])) {'@type': 'CollegeOrUniversity', 'name': e['institution']},
+      ],
+    };
+    final ld = {
+      '@context': 'https://schema.org',
+      '@type': 'ProfilePage',
+      '@id': '$url#page',
+      'url': url,
+      'name': meta['title'],
+      'inLanguage': lang.code,
+      'dateModified': DateTime.now().toUtc().toIso8601String(),
+      'isPartOf': {'@type': 'WebSite', '@id': '$baseUrl/#website', 'url': baseUrl, 'name': meta['site_name']},
+      'mainEntity': person,
     };
     return Document.head(
       title: meta['title'] as String,
@@ -200,21 +217,26 @@ class SitePage extends StatelessComponent {
         'twitter:card': 'summary_large_image',
       },
       children: [
-        Component.element(tag: 'meta', attributes: {'name': 'theme-color', 'content': '${(theme['light_colors'] as J)['background']}', 'media': '(prefers-color-scheme: light)'}),
-        Component.element(tag: 'meta', attributes: {'name': 'theme-color', 'content': '${(theme['dark_colors'] as J)['background']}', 'media': '(prefers-color-scheme: dark)'}),
-        link(rel: 'canonical', href: url),
-        link(rel: 'alternate', href: urlFor(spanish), attributes: {'hreflang': 'es'}),
-        link(rel: 'alternate', href: urlFor(english), attributes: {'hreflang': 'en'}),
-        link(rel: 'alternate', href: urlFor(spanish), attributes: {'hreflang': 'x-default'}),
+        // Raw because Jaspr keeps only one <meta> per name.
+        RawText([
+          for (final scheme in ['light', 'dark'])
+            '<meta name="theme-color" content="${(theme['${scheme}_colors'] as J)['background']}" media="(prefers-color-scheme: $scheme)">',
+        ].join()),
+        if (!notFound) ...[
+          link(rel: 'canonical', href: url),
+          link(rel: 'alternate', href: urlFor(spanish), attributes: {'hreflang': 'es'}),
+          link(rel: 'alternate', href: urlFor(english), attributes: {'hreflang': 'en'}),
+          link(rel: 'alternate', href: urlFor(spanish), attributes: {'hreflang': 'x-default'}),
+        ],
         for (final e in og.entries)
-          Component.element(tag: 'meta', attributes: {'property': e.key, 'content': '${e.value}'}),
+          Component.element(tag: 'meta', attributes: {e.key.startsWith('twitter:') ? 'name' : 'property': e.key, 'content': '${e.value}'}),
         link(rel: 'icon', href: '/icons/favicon.svg', attributes: {'type': 'image/svg+xml'}),
         link(rel: 'icon', href: '/icons/favicon-96x96.png', attributes: {'sizes': '96x96', 'type': 'image/png'}),
         link(rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png'),
         link(rel: 'manifest', href: '/icons/site.webmanifest'),
         for (final w in ['400', '600'])
           link(rel: 'preload', href: '/fonts/latin-$w-normal.woff2', attributes: {'as': 'font', 'type': 'font/woff2', 'crossorigin': ''}),
-        link(rel: 'stylesheet', href: '/styles.css'),
+        link(rel: 'stylesheet', href: '/styles.css?v=$_build'),
         Component.element(tag: 'style', children: [RawText(_themeCss(theme))]),
         Component.element(
           tag: 'script',
@@ -227,7 +249,7 @@ class SitePage extends StatelessComponent {
             RawText("var r=document.documentElement,p=location.pathname;r.classList.add('js');r.dataset.nf=/^\\/en(\\/|\$)/.test(p)||/^en/i.test(navigator.language)?'en':'es';try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}"),
           ],
         ),
-        Component.element(tag: 'script', attributes: {'src': '/site.js', 'defer': ''}),
+        Component.element(tag: 'script', attributes: {'src': '/site.js?v=$_build', 'defer': ''}),
         _analytics(),
       ],
     );

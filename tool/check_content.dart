@@ -1,5 +1,7 @@
 /// Fails when the ES and EN config files drift apart (missing keys, different list lengths)
 /// or when a referenced local image does not exist. Run with `make check`.
+library;
+
 import 'dart:convert';
 import 'dart:io';
 
